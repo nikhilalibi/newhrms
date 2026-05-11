@@ -1,0 +1,603 @@
+Perform a complete pre-production QA audit, feature test, bug audit, security review, and self-hosted deployment readiness check for this HRMS project.
+
+IMPORTANT RULES:
+- Do NOT remove any working feature.
+- Do NOT refactor unrelated code.
+- Do NOT break UI, backend routes, database logic, role logic, scheduler logic, or notification system.
+- Only apply safe, minimal fixes where needed.
+- Treat this as a real-world production readiness review for deployment on a local Proxmox Ubuntu server.
+- At the end, provide a full report of everything tested, bugs found, fixes applied, security issues found, and final hosting readiness.
+
+This project is planned to be hosted on:
+- Local Proxmox VM
+- Ubuntu server
+- Local PostgreSQL or PostgreSQL reachable from Ubuntu
+- Domain/subdomain may later be mapped through reverse proxy
+- Production runtime should be stable after server reboot
+
+==================================================
+PHASE 0 — SECRET / ENV / HARD-CODED CREDENTIAL REVIEW
+==================================================
+
+Audit all environment variable and secret handling first.
+
+Check for these values:
+- NODE_ENV
+- PORT
+- HOST
+- DATABASE_URL
+- SESSION_SECRET
+- EMAIL_HOST
+- EMAIL_PORT
+- EMAIL_USER
+- EMAIL_PASS
+- EMAIL_FROM
+- RECAPTCHA_SECRET_KEY
+- RECAPTCHA_SITE_KEY
+
+Tasks:
+1. Verify the app uses environment variables for secrets.
+2. Search the entire project for hard-coded:
+   - usernames
+   - emails
+   - passwords
+   - app passwords
+   - session secrets
+   - JWT secrets
+   - API keys
+   - database credentials
+   - SMTP credentials
+   - captcha keys
+   - test credentials
+   - fallback dev credentials
+3. Search frontend and backend both.
+4. Search docs, config files, seed files, route handlers, auth logic, and sample files.
+5. Identify whether any default accounts are:
+   - seed-only
+   - documentation-only
+   - actual auth bypass risk
+6. Remove or replace unsafe hard-coded secrets safely.
+7. Ensure no secret values are exposed to frontend bundles.
+8. Ensure no credentials are printed in logs.
+9. Report every hard-coded credential found with file path and action taken.
+
+Search terms must include:
+password
+passwd
+secret
+token
+apikey
+api_key
+jwt
+smtp
+gmail
+session
+recaptcha
+admin123
+manager123
+hr123
+dir123
+DATABASE_URL
+EMAIL_PASS
+SESSION_SECRET
+
+==================================================
+PHASE 1 — STARTUP / SERVER / DATABASE / SMTP VALIDATION
+==================================================
+
+Tasks:
+1. Verify server boots cleanly.
+2. Verify database connection works.
+3. Verify email transport initializes correctly.
+4. Verify scheduler starts only once.
+5. Verify no runtime crash on startup.
+6. Verify all required services bind correctly for production:
+   HOST = 0.0.0.0
+   PORT = 5000
+7. Log warnings and fix safe startup issues.
+
+==================================================
+PHASE 2 — AUTHENTICATION / SESSION / LOGIN TESTING
+==================================================
+
+Test:
+1. Valid login
+2. Invalid password login
+3. Invalid email login
+4. Logout
+5. Session persistence after refresh
+6. Session destruction after logout
+7. Password hashing validation
+8. Ensure no hard-coded login bypass
+9. Ensure all auth APIs return valid JSON
+10. Ensure errors are handled safely
+11. Verify cookie/session config is suitable for deployment
+
+==================================================
+PHASE 3 — USER MANAGEMENT TESTING
+==================================================
+
+Test user management fully.
+
+Test:
+1. Create user
+2. Edit user
+3. Delete user
+4. Change role
+5. Change department
+6. Reset password flow if available
+7. Activate/deactivate user if available
+
+Verify:
+- required validation
+- duplicate email handling
+- role assignment correctness
+- department mapping correctness
+- no unauthorized user management access
+
+==================================================
+PHASE 4 — ROLE AND PERMISSION TESTING
+==================================================
+
+Test roles:
+- Admin
+- HR
+- Manager
+- Staff
+- Director
+
+Verify:
+1. Admin has full access
+2. HR has HR-specific access
+3. Manager sees only intended department scope
+4. Staff sees only own/assigned data where required
+5. Director has proper oversight access
+6. Backend access checks exist, not just frontend hiding
+7. Unauthorized route access is blocked
+
+==================================================
+PHASE 5 — TASK MANAGEMENT TESTING
+==================================================
+
+Test full task module:
+
+1. Create task
+2. Assign task
+3. Edit task
+4. Change status
+5. Mark completed
+6. Delete task if supported
+7. Restrict visibility to assigner/assignee/manager as intended
+
+Verify:
+- task saves correctly
+- assigned user sees task
+- manager visibility works
+- status changes persist
+- completed tasks stop further reminders/escalations
+- deleted tasks do not leave broken notifications
+- task filtering/sorting/search if present works
+- task comments/attachments if present work
+
+==================================================
+PHASE 6 — TASK REMINDER TESTING
+==================================================
+
+Test the due-soon reminder feature.
+
+Tasks:
+1. Create a pending task due within 2 days.
+2. Verify assigned user gets portal notification.
+3. Verify assigned user gets reminder email.
+4. Verify reminder tracking fields update correctly.
+5. Verify no duplicate reminder is sent.
+6. Verify completed/cancelled tasks do not receive reminders.
+7. Verify edited deadlines do not create bad duplicate reminders.
+
+==================================================
+PHASE 7 — TASK ESCALATION TESTING
+==================================================
+
+Test overdue escalation.
+
+Tasks:
+1. Create overdue pending task.
+2. Verify department manager is identified correctly.
+3. Verify portal escalation notification reaches manager.
+4. Verify escalation email reaches manager if configured.
+5. Verify escalation tracking fields update.
+6. Verify restart does not duplicate escalations.
+
+==================================================
+PHASE 8 — HR ESCALATION TESTING
+==================================================
+
+Test the secondary HR escalation if present.
+
+Tasks:
+1. Verify overdue escalated task later reaches HR as intended.
+2. Verify HR portal notification.
+3. Verify HR email notification.
+4. Verify no duplicate HR escalation.
+
+==================================================
+PHASE 9 — LEAVE MANAGEMENT TESTING
+==================================================
+
+Test full leave module.
+
+Cover:
+- Casual Leave
+- Sick Leave
+- Comp Off if present
+- Leave balance logic
+- Manager approval flow
+- HR approval flow
+- Director flow if applicable
+
+Test:
+1. Staff submits leave request
+2. Leave goes to correct manager/HR flow
+3. Manager approves/rejects
+4. HR approves/rejects after manager if required
+5. HR leave goes to director if that rule exists
+6. Leave balance reduces correctly
+7. Rejected leave does not reduce balance
+8. Cancelled leave restores balance if intended
+9. Invalid date ranges are blocked
+10. Overlapping leave validation works
+11. Leave dashboard/balance widgets update
+12. Comp off deduction/addition works if present
+13. Unnotified absence deduction logic works if present
+
+==================================================
+PHASE 10 — LEAVE BALANCE / DASHBOARD LEAVE WIDGET TESTING
+==================================================
+
+Verify:
+1. CL balance displays correctly
+2. SL balance displays correctly
+3. Comp off balance displays correctly if present
+4. Dashboard cards update after approval/rejection
+5. Role-wise visibility is correct
+
+==================================================
+PHASE 11 — ANNOUNCEMENT / NOTICE BOARD TESTING
+==================================================
+
+Test announcements module fully.
+
+Test:
+1. Create announcement
+2. Edit announcement
+3. Delete announcement
+4. Global announcement visibility
+5. Role-based visibility if applicable
+6. Notification on new announcement
+7. Real-time broadcast if implemented
+8. Replies/threaded replies if notice board supports them
+
+Verify:
+- announcement appears to intended users
+- no broken notification
+- no unauthorized editing
+
+==================================================
+PHASE 12 — NOTIFICATION SYSTEM TESTING
+==================================================
+
+Test all notification types.
+
+Verify:
+1. Task assigned notification
+2. Task reminder notification
+3. Task escalation notification
+4. HR escalation notification
+5. Leave request notification
+6. Leave approval/rejection notification
+7. Announcement notification
+8. Message notification if messaging exists
+9. Birthday notification if implemented
+10. Email notifications corresponding to portal notifications where intended
+
+Check:
+- notification bell
+- unread counts
+- real-time socket events
+- stored DB notifications
+- no duplicate listeners
+- no duplicate notification spam
+
+==================================================
+PHASE 13 — EMAIL NOTIFICATION TESTING
+==================================================
+
+Test SMTP/email end-to-end.
+
+Verify:
+1. Email transport works using environment variables only
+2. Reminder emails send
+3. Escalation emails send
+4. HR escalation emails send
+5. Leave emails send if implemented
+6. Announcement emails send if implemented
+7. Birthday emails send if implemented
+8. Failure handling does not crash app
+9. No credentials logged
+10. Templates render cleanly
+
+==================================================
+PHASE 14 — BIRTHDAY FEATURE TESTING
+==================================================
+
+If birthday notifications exist, test fully.
+
+Verify:
+1. Birthday detection logic
+2. Portal birthday notification
+3. Birthday email sending
+4. Scheduler timing
+5. No duplicate birthday sends
+6. Correct recipient scope
+
+If not implemented, report clearly that birthday feature is absent.
+
+==================================================
+PHASE 15 — DASHBOARD TESTING
+==================================================
+
+Verify all dashboard widgets and cards.
+
+Especially:
+- Overdue Tasks
+- Due Today
+- Due in 2 Days
+- Escalated Tasks
+- Leave balances
+- Any attendance/performance cards
+- Any role-based dashboard summaries
+
+Test:
+1. Widget counts are accurate
+2. Widgets update after changes
+3. Auto-refresh if present works
+4. Role-based dashboard visibility works
+5. No broken API/data mismatch
+
+==================================================
+PHASE 16 — MESSAGING / CHAT TESTING
+==================================================
+
+If messaging/chat exists, test:
+
+1. Send message
+2. Receive message
+3. Unread count
+4. Typing indicator if present
+5. Online status if present
+6. Notification for new message
+7. File/image attachment if supported
+8. Message thread consistency
+
+If absent, report absent.
+
+==================================================
+PHASE 17 — FILE UPLOAD / DOCUMENT FEATURE TESTING
+==================================================
+
+If uploads/storage exist, test:
+
+1. Valid file upload
+2. Invalid file type rejection
+3. Large file handling
+4. Per-user storage quota
+5. File listing
+6. File delete
+7. Access control on files
+
+If absent, report absent.
+
+==================================================
+PHASE 18 — ATTENDANCE / PERFORMANCE MODULE TESTING
+==================================================
+
+If attendance/performance features exist, test:
+
+1. Attendance display
+2. Check-in/check-out if present
+3. Performance stats visibility by role
+4. Manager/HR/director analytics
+5. Accuracy of productivity calculations
+
+If absent, report absent.
+
+==================================================
+PHASE 19 — API STABILITY / ERROR HANDLING TESTING
+==================================================
+
+Audit backend/API robustness.
+
+Tasks:
+1. Check all API routes for valid JSON responses
+2. Check empty/blank responses
+3. Check missing return statements
+4. Check null/undefined crashes
+5. Check unhandled promise rejections
+6. Check wrong status codes
+7. Ensure frontend handles server failures safely
+
+Apply minimal safe bug fixes.
+
+==================================================
+PHASE 20 — DATABASE INTEGRITY AND MIGRATION REVIEW
+==================================================
+
+Tasks:
+1. Verify all required tables/columns exist
+2. Verify reminder/escalation fields exist
+3. Verify leave-related tables and relations
+4. Verify notification table integrity
+5. Check for orphan records
+6. Check indexes for heavy scheduler queries
+7. Verify migration consistency
+
+==================================================
+PHASE 21 — FRONTEND REVIEW
+==================================================
+
+Tasks:
+1. Check console for errors
+2. Check broken pages/routes
+3. Check loader/spinner states
+4. Check form validation UX
+5. Check unsafe secret exposure in frontend
+6. Check role-based UI consistency
+7. Check mobile responsiveness if relevant
+8. Check sidebar/nav links for broken paths
+
+==================================================
+PHASE 22 — REAL-WORLD SECURITY REVIEW
+==================================================
+
+Perform a practical application security review.
+
+Check for:
+1. Hard-coded credentials
+2. Insecure default accounts
+3. Weak session secret
+4. Missing authorization checks
+5. SQL injection risk
+6. XSS risk
+7. CSRF/session misuse risk
+8. Missing input validation
+9. File upload abuse risk
+10. Exposed stack traces
+11. Sensitive info leakage in logs/docs
+12. Missing rate limiting on login if applicable
+13. Insecure CORS
+14. Development config in production
+15. Email header injection risk
+16. Open redirects if present
+17. Weak password storage/verification
+18. Duplicate scheduler instance risk
+19. Unsafe seed behavior in production
+20. Missing audit logs for critical operations
+
+Fix what can be fixed safely without breaking functionality.
+
+==================================================
+PHASE 23 — PERFORMANCE / LOAD SANITY CHECK
+==================================================
+
+Tasks:
+1. Create realistic sample data
+2. Test dashboard load
+3. Test task list load
+4. Test notification load
+5. Test leave list load
+6. Check scheduler query performance
+7. Identify obvious slow queries or repeated fetches
+8. Apply safe optimization fixes only if necessary
+
+==================================================
+PHASE 24 — RESTART / RECOVERY TEST
+==================================================
+
+Restart the application.
+
+Verify:
+1. Scheduler starts once only
+2. No duplicate reminders
+3. No duplicate escalations
+4. No duplicate birthday jobs
+5. App resumes correctly
+6. Sessions/auth remain stable
+7. Startup logs are clean
+
+==================================================
+PHASE 25 — PROXMOX UBUNTU SELF-HOSTING READINESS
+==================================================
+
+This project will be deployed on a local Proxmox Ubuntu server. Validate self-hosted production readiness.
+
+Tasks:
+1. Verify the project runs correctly on Ubuntu without Replit-specific dependencies.
+2. Identify and remove any Replit-only assumptions that would break on Ubuntu.
+3. Confirm production start command for Ubuntu.
+4. Confirm whether the project should run with:
+   - pnpm
+   - npm
+   - node build output
+5. Verify static frontend assets build and serve correctly in production.
+6. Verify backend and frontend can run together on the Ubuntu VM.
+7. Verify HOST binding is 0.0.0.0 so local network access works.
+8. Verify PORT is configurable.
+9. Verify PostgreSQL connection works for local Ubuntu deployment.
+10. Provide required Ubuntu packages list, if any.
+11. Verify file paths and permissions are Linux-safe.
+12. Verify uploads/log/storage paths are writable if needed.
+13. Check whether systemd service can be used safely.
+14. Ensure scheduler works properly under systemd restart/reboot conditions.
+15. Confirm reverse proxy readiness for Nginx.
+16. Confirm the app can be proxied from a domain/subdomain like portal.alibi.global or similar.
+17. Check WebSocket or Socket.IO reverse proxy compatibility if used.
+18. Verify recommended firewall/port needs:
+   - app port
+   - postgres port if remote
+   - smtp outbound
+19. Verify no dev-only hot reload command is being recommended for production.
+20. Recommend the correct production run strategy on Ubuntu.
+21. Provide final deployment notes specifically for:
+   - Proxmox VM
+   - Ubuntu
+   - systemd
+   - Nginx reverse proxy
+   - optional SSL later
+
+==================================================
+PHASE 26 — FINAL PRODUCTION READINESS REVIEW
+==================================================
+
+Before final hosting, verify:
+
+1. No real secrets hard-coded in project
+2. No sample credentials left in code/docs
+3. NODE_ENV production behavior is correct
+4. Debug/dev routes are not exposed
+5. Error handling is production-safe
+6. DB config is secure
+7. SMTP config is secure
+8. Session secret is strong
+9. Required env variables are documented without real values
+10. Final blockers for hosting are clearly listed if any
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+At the end, provide a full structured report with these sections:
+
+1. Modules Tested
+2. Features Working Correctly
+3. Bugs Found
+4. Bugs Fixed
+5. Remaining Warnings
+6. Hard-Coded Credentials / Secrets Found
+7. Security Issues Found
+8. Security Fixes Applied
+9. SMTP / Email Test Result
+10. Task / Leave / Announcement / Notification / Birthday Test Result
+11. Dashboard Test Result
+12. Performance Notes
+13. Proxmox Ubuntu Hosting Readiness
+14. Required Ubuntu Packages / Services
+15. Recommended Production Start Command
+16. Recommended systemd Service Setup Notes
+17. Recommended Nginx Reverse Proxy Notes
+18. Final Deployment Blockers if Any
+19. Production Readiness Status
+
+Final status must be one of:
+- READY FOR HOSTING ON PROXMOX UBUNTU
+- READY AFTER MINOR FIXES
+- NOT READY FOR HOSTING

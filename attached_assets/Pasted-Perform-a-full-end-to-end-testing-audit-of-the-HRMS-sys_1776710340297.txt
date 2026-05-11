@@ -1,0 +1,297 @@
+Perform a full end-to-end testing audit of the HRMS system.
+
+IMPORTANT:
+- Do NOT remove any functionality.
+- Do NOT refactor working logic.
+- Only test and fix bugs safely.
+- Log all errors found.
+
+==================================================
+PHASE 1 — ENVIRONMENT VALIDATION
+==================================================
+
+Check required environment variables:
+
+NODE_ENV
+PORT
+DATABASE_URL
+SESSION_SECRET
+EMAIL_HOST
+EMAIL_PORT
+EMAIL_USER
+EMAIL_PASS
+
+Verify:
+
+- DATABASE_URL connects successfully
+- SESSION_SECRET exists
+- Email server connects successfully
+- Server starts without errors
+
+Log connection results.
+
+==================================================
+PHASE 2 — AUTHENTICATION TEST
+==================================================
+
+Test:
+
+1. Login with correct credentials
+Expected:
+- Login successful
+- Session created
+
+2. Login with wrong password
+Expected:
+- Proper error JSON returned
+
+3. Logout test
+Expected:
+- Session destroyed
+
+4. Session persistence
+Expected:
+- Session remains after refresh
+
+Fix any login bugs.
+
+==================================================
+PHASE 3 — ROLE ACCESS CONTROL
+==================================================
+
+Test roles:
+
+Admin
+HR
+Manager
+Staff
+Director
+
+Verify:
+
+Admin → Full access
+HR → HR modules only
+Manager → Department tasks
+Staff → Assigned tasks only
+Director → Read-only overview
+
+Prevent unauthorized access.
+
+==================================================
+PHASE 4 — TASK SYSTEM TEST
+==================================================
+
+Test:
+
+Create Task
+Edit Task
+Delete Task
+Complete Task
+
+Verify:
+
+- Task saves correctly
+- Task updates correctly
+- Task appears to assigned user
+- Task completion prevents reminders
+
+Fix any task bugs.
+
+==================================================
+PHASE 5 — REMINDER TEST
+==================================================
+
+Create task:
+
+Deadline = 2 days from now
+Status = Pending
+
+Expected:
+
+- Portal reminder sent
+- Email reminder sent
+- reminder_sent set TRUE
+
+Verify:
+
+No duplicate reminders.
+
+==================================================
+PHASE 6 — ESCALATION TEST
+==================================================
+
+Create task:
+
+Deadline = Past time
+Status = Pending
+
+Wait scheduler cycle.
+
+Expected:
+
+- Manager receives notification
+- Manager receives email
+- escalation_sent TRUE
+
+==================================================
+PHASE 7 — HR ESCALATION TEST
+==================================================
+
+After manager escalation:
+
+Wait escalation timeout.
+
+Expected:
+
+- HR receives notification
+
+==================================================
+PHASE 8 — DASHBOARD WIDGET TEST
+==================================================
+
+Verify dashboard shows:
+
+Overdue Tasks
+Due Today
+Due in 2 Days
+Escalated Tasks
+
+Test:
+
+Create test tasks to populate counts.
+
+Verify:
+
+Counts update correctly.
+
+==================================================
+PHASE 9 — EMAIL SYSTEM TEST
+==================================================
+
+Test email sending:
+
+Reminder email
+Escalation email
+HR escalation email
+
+Verify:
+
+Emails delivered successfully.
+
+Check:
+
+SMTP authentication
+TLS connection
+Email formatting
+
+==================================================
+PHASE 10 — NOTIFICATION SYSTEM TEST
+==================================================
+
+Verify:
+
+Notification bell updates
+Real-time socket events working
+Notifications stored in database
+
+Test:
+
+Assign new task
+Trigger reminder
+Trigger escalation
+
+==================================================
+PHASE 11 — DATABASE INTEGRITY
+==================================================
+
+Check:
+
+Tasks table integrity
+Users table integrity
+Notification table integrity
+
+Ensure:
+
+No null critical fields
+No orphan records
+
+==================================================
+PHASE 12 — PERFORMANCE TEST
+==================================================
+
+Create:
+
+100 test tasks
+
+Measure:
+
+Dashboard loading time
+Task loading time
+Notification delay
+
+Fix performance issues if found.
+
+==================================================
+PHASE 13 — SECURITY AUDIT
+==================================================
+
+Check:
+
+No hard-coded passwords
+No default credentials
+Session secret strength
+Password hashing method
+SQL injection protection
+Input validation
+
+Fix security risks.
+
+==================================================
+PHASE 14 — ERROR HANDLING
+==================================================
+
+Verify:
+
+All APIs return valid JSON
+All exceptions handled
+No blank responses
+No crash scenarios
+
+==================================================
+PHASE 15 — SCHEDULER TEST
+==================================================
+
+Verify:
+
+Scheduler starts automatically
+Scheduler logs visible
+No duplicate scheduler instances
+
+==================================================
+PHASE 16 — SERVER RESTART TEST
+==================================================
+
+Restart server.
+
+Verify:
+
+No duplicate reminders
+No duplicate escalations
+System resumes correctly
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+Provide:
+
+- List of bugs found
+- List of fixes applied
+- List of warnings
+- List of security risks
+- Performance report
+- Final readiness status:
+
+READY FOR PRODUCTION
+or
+REQUIRES FIXES

@@ -1,0 +1,157 @@
+Open the HRMS project and do a **full bug-fix pass**, especially for the new **Admin Task Assignment** addon. Do not break any existing features.
+
+## Main goal
+
+Test the full project flow and fix all bugs related to:
+
+* task tab access
+* admin task assignment
+* role permissions
+* task creation
+* task status updates
+* task visibility
+* task page runtime/API errors
+
+## Critical bugs to fix
+
+### 1) Give Admin proper Tasks access
+
+In `client/src/App.tsx`:
+
+* update `/tasks` protected route
+* allowed roles must be:
+  `["admin", "hr", "director", "staff", "manager"]`
+
+In `client/src/components/app-sidebar.tsx`:
+
+* update Tasks menu item roles to:
+  `["admin", "hr", "director", "staff", "manager"]`
+
+### 2) Fix task page unauthorized fetch bug
+
+In `client/src/pages/tasks.tsx`:
+
+* currently the page always loads `useUsers()`
+* this causes unauthorized `/api/users` calls for roles that are not allowed to list users
+* fix this safely
+
+Expected behavior:
+
+* only roles that can create/assign tasks should need the assignable user list
+* staff should still be able to open the Tasks page and view/update their own tasks without errors
+* manager/director should not trigger broken user-loading behavior if backend access does not allow it
+
+Best fix:
+
+* either conditionally fetch users only when needed
+* or create a dedicated task-assignee API endpoint with proper role-based filtering
+* choose the safer and cleaner solution without breaking existing Users module
+
+### 3) Match frontend task permissions with backend
+
+In `client/src/pages/tasks.tsx` and `server/routes.ts`:
+make sure the UI only shows actions that the backend truly allows.
+
+Current mismatch:
+
+* frontend shows status-change controls too broadly
+* backend rejects some of those updates
+
+Fix so that:
+
+* admin and hr can update any task
+* task creator can update their created tasks
+* task assignee can update their own task status
+* if manager/director should update department tasks, then implement that properly in backend and keep UI aligned
+* otherwise remove the misleading UI actions for roles that do not actually have permission
+
+### 4) Fix assignable user logic cleanly
+
+In `client/src/pages/tasks.tsx`:
+
+* admin can assign to any active user except themselves
+* hr can assign only to staff and manager
+* manager can assign only to active staff in their own assigned department(s)
+* director behavior must match backend rules exactly
+* update UI labels from “Select staff member” to a more general label like:
+  “Select employee” or “Assign To”
+
+### 5) Prevent task tab crashes
+
+Review the full Tasks page and fix any runtime risks such as:
+
+* invalid date formatting
+* undefined assignee/assigner handling
+* empty data states
+* failed queries causing broken page render
+* attachment display issues
+* bad select state handling
+
+Make the page fail gracefully:
+
+* no blank screen
+* no crash on malformed task data
+* no console-breaking uncaught errors
+
+## Full testing required
+
+Test all major flows after fixes:
+
+### Admin
+
+* can see Tasks in sidebar
+* can open `/tasks`
+* can create a task
+* can assign to active users except self
+* can view all tasks
+* can update task status
+* no permission errors
+
+### HR
+
+* can create tasks
+* can assign only to manager/staff
+* can view tasks correctly
+* no regression
+
+### Manager
+
+* can open tasks page without errors
+* can assign only to staff in own departments
+* can update only what backend allows
+* no unauthorized hidden bugs
+
+### Director
+
+* can open tasks page without errors
+* permissions must match backend exactly
+* no UI actions that later fail with 403
+
+### Staff
+
+* can open tasks page
+* can view own tasks
+* can update own task status
+* cannot create tasks
+* no task-tab crash
+
+## Also scan for any other bugs introduced by this addon
+
+Check for:
+
+* broken imports
+* invalid hooks usage
+* stale route comments
+* permission mismatches
+* bad API assumptions
+* React Query failures
+* hidden role regressions
+
+## Output required
+
+After fixing:
+
+1. list all files changed
+2. explain each bug fixed
+3. explain final task permission matrix by role
+4. confirm whether full task module is stable now

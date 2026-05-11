@@ -1,0 +1,178 @@
+Configure and fully test all email-related functionality in this HRMS project for production deployment on Ubuntu/Proxmox.
+
+IMPORTANT:
+- Do NOT remove any working functionality.
+- Do NOT refactor unrelated code.
+- Only make safe fixes needed for mail configuration, error handling, and feature validation.
+- Use environment variables only for credentials.
+- Do NOT print secrets in logs or responses.
+
+Use these environment variables:
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=alibiworkmanagement@gmail.com
+EMAIL_PASS=hmgdpjybngxwpzzz
+EMAIL_FROM="Alibi HRMS <alibiworkmanagement@gmail.com>"
+
+==================================================
+PHASE 1 — MAIL TRANSPORT SETUP
+==================================================
+
+1. Configure the existing mail system to use:
+   - host: process.env.EMAIL_HOST
+   - port: Number(process.env.EMAIL_PORT)
+   - secure: false for port 587
+   - auth.user: process.env.EMAIL_USER
+   - auth.pass: process.env.EMAIL_PASS
+
+2. Verify transporter creation is correct for Gmail SMTP.
+3. Add transporter.verify() based startup validation or a safe mail health-check route restricted to admin if needed.
+4. Ensure failures do not crash the app.
+5. Ensure no credentials are logged.
+
+==================================================
+PHASE 2 — EMAIL FEATURE DISCOVERY
+==================================================
+
+Find and list every email-related feature already present in the project, including but not limited to:
+- task assigned emails
+- task reminder emails
+- overdue escalation emails
+- HR escalation emails
+- leave request emails
+- leave approval/rejection emails
+- announcement emails
+- birthday emails
+- message/chat emails if any
+- password reset emails if any
+
+Report which ones are implemented and which are absent.
+
+==================================================
+PHASE 3 — TASK EMAIL TESTS
+==================================================
+
+Test all task-related emails end-to-end.
+
+1. Create a task assignment that should send an email.
+2. Create a pending task due within 2 days and verify the due-soon reminder email.
+3. Create an overdue pending task and verify manager escalation email.
+4. Verify HR escalation email if that workflow exists.
+5. Confirm duplicate prevention works and emails are not resent incorrectly on restart.
+
+For each case, report:
+- trigger condition
+- recipient
+- subject
+- delivered / failed
+- error if failed
+
+==================================================
+PHASE 4 — LEAVE EMAIL TESTS
+==================================================
+
+Test all leave-related mail flows if implemented.
+
+1. Staff submits leave
+2. Manager approval/rejection
+3. HR approval/rejection
+4. Director flow if present
+5. Leave balance update notification if present
+
+Verify correct recipients and no duplicate sends.
+
+==================================================
+PHASE 5 — ANNOUNCEMENT EMAIL TESTS
+==================================================
+
+If announcement emails exist:
+1. Create announcement
+2. Verify recipient scope
+3. Verify email template
+4. Verify no unauthorized bulk mail issue
+
+If absent, report absent clearly.
+
+==================================================
+PHASE 6 — BIRTHDAY EMAIL TESTS
+==================================================
+
+If birthday emails exist:
+1. Identify birthday scheduler logic
+2. Trigger a controlled birthday test
+3. Verify one email only
+4. Verify restart does not duplicate the same birthday email on the same day
+
+If absent, report absent clearly.
+
+==================================================
+PHASE 7 — TEMPLATE / CONTENT REVIEW
+==================================================
+
+Review all mail templates for:
+- correct branding
+- readable subject lines
+- proper HTML rendering
+- no broken variables
+- no undefined values
+- no exposed internal errors
+- proper links back to the portal where appropriate
+
+Fix template bugs safely.
+
+==================================================
+PHASE 8 — ERROR HANDLING
+==================================================
+
+Verify:
+1. SMTP auth failure is handled gracefully
+2. Network timeout is handled gracefully
+3. App continues working even if mail fails
+4. Mail failure is logged safely without exposing secrets
+5. API routes still return valid JSON if email send fails
+
+==================================================
+PHASE 9 — SECURITY CHECK FOR MAIL
+==================================================
+
+Check for:
+1. hard-coded SMTP usernames/passwords
+2. leaked EMAIL_PASS in code/docs
+3. credentials in frontend code
+4. credentials in logs
+5. unsafe email header usage
+6. email injection risk in subject/to/from fields
+7. missing validation on recipient emails
+
+Fix safely where needed.
+
+==================================================
+PHASE 10 — UBUNTU / PROXMOX READINESS
+==================================================
+
+Verify mail functionality is ready for Ubuntu server deployment:
+1. no Replit-only assumptions
+2. works under systemd restart
+3. outbound SMTP on 587 is sufficient
+4. no dev-only mail code remains
+5. provide final production mail config notes for Ubuntu/Proxmox
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+Provide:
+1. All email-related features found
+2. Which email features work
+3. Which email features are absent
+4. Bugs found in mail logic
+5. Bugs fixed in mail logic
+6. SMTP test result
+7. Security issues found in mail config
+8. Security fixes applied
+9. Final mail readiness status
+
+Final status must be one of:
+- MAIL READY FOR HOSTING
+- MAIL READY AFTER MINOR FIXES
+- MAIL NOT READY

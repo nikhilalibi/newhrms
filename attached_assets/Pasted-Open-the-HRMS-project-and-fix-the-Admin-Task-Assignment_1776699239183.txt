@@ -1,0 +1,213 @@
+Open the HRMS project and fix the **Admin Task Assignment dropdown crash** completely, along with the related task-module bugs. Do not break any existing functionality.
+
+## Exact current issue
+
+In the Tasks page, when Admin opens the “Assign New Task” dialog and selects the **Assign To** field / assignee dropdown, the project throws an error or crashes.
+
+This must be fixed properly, not patched temporarily.
+
+---
+
+## Root-cause-oriented fix required
+
+### 1) Create a dedicated backend endpoint for task assignees
+
+Do **not** use the generic `/api/users` endpoint for the task assignee dropdown.
+
+Create a new endpoint like:
+`GET /api/tasks/assignees`
+
+This endpoint must return only the users that the logged-in user is actually allowed to assign tasks to.
+
+Rules:
+
+* **admin** → any active user except self
+* **hr** → active staff and manager only
+* **manager** → active staff in manager’s assigned department(s) only
+* **director** → match backend business rule exactly; if director can assign broadly, return allowed users accordingly
+* **staff** → no assignees / empty array
+
+Return only safe fields needed for the dropdown, for example:
+
+* `id`
+* `name`
+* `role`
+* `department`
+* `status`
+
+Do not return password or unnecessary fields.
+
+Also sanitize the response:
+
+* filter out users with missing or invalid `id`
+* filter out users with empty or invalid `name`
+* filter out blocked/inactive users unless explicitly allowed
+* never include the current logged-in user in admin self-assignment options
+
+---
+
+### 2) Replace `useUsers()` in Tasks page
+
+In `client/src/pages/tasks.tsx`:
+
+* stop using the generic `useUsers()` hook for the assignee dropdown
+* create a dedicated hook like `useTaskAssignableUsers()`
+* fetch from `/api/tasks/assignees`
+
+Important:
+
+* only fetch assignee options when the logged-in role can create tasks
+* ideally fetch only when the dialog opens, or at least only for roles that can assign tasks
+* staff should still open the tasks page without triggering assignee-loading errors
+
+---
+
+### 3) Make the assignee Select fully safe and controlled
+
+In `client/src/pages/tasks.tsx`, fix the assignee dropdown so it cannot crash even if bad data is returned.
+
+Required:
+
+* make the Select controlled:
+
+  * `value={formData.assignedTo || undefined}`
+  * `onValueChange={(value) => setFormData(...)}`
+* normalize dropdown items before rendering
+* only render valid options where:
+
+  * `u`
+  * `u.id`
+  * `u.name`
+  * `u.role`
+    are all valid
+* use `String(u.id)` safely for `SelectItem value`
+* change placeholder from:
+
+  * “Select staff member”
+    to:
+  * “Select employee”
+
+Add graceful fallback:
+
+* if assignee query fails, show a small inline error instead of crashing the page
+* if there are no assignable users, show:
+
+  * “No assignable employees found”
+
+---
+
+### 4) Fix admin route/sidebar access completely
+
+In `client/src/App.tsx`:
+
+* update `/tasks` allowed roles to:
+  `["admin", "hr", "director", "staff", "manager"]`
+
+In `client/src/components/app-sidebar.tsx`:
+
+* update Tasks sidebar item roles to:
+  `["admin", "hr", "director", "staff", "manager"]`
+
+---
+
+### 5) Align frontend and backend permissions
+
+Make sure task actions shown in UI exactly match backend permissions.
+
+Current issue:
+
+* frontend currently shows some task actions more broadly than backend allows
+
+Fix so:
+
+* **admin** and **hr** can update any task
+* **creator** can update their own task
+* **assignee** can update their own task status
+* **director/manager** permissions in UI must match backend exactly
+* do not show a status-change dropdown if backend will reject it
+
+---
+
+### 6) Prevent all task page runtime crashes
+
+In `client/src/pages/tasks.tsx`, add defensive handling for:
+
+* invalid assignee data
+* invalid date values
+* missing assigner / assignee object
+* failed task query
+* failed assignee query
+* malformed task rows
+* null/undefined department labels
+* empty select state
+
+Examples:
+
+* safe date rendering instead of blindly calling `format(new Date(task.dueDate), ...)`
+* fallback text like “Unknown user”
+* no uncaught render errors from bad task/user data
+
+---
+
+### 7) Keep business rules intact
+
+Preserve these rules:
+
+* admin can assign tasks to any active user except self
+* hr can assign only to manager/staff
+* manager can assign only to staff in their department(s)
+* staff cannot create tasks
+* director behavior must follow backend business rules exactly
+
+Do not weaken manager department restrictions.
+
+---
+
+## Testing required after fix
+
+### Admin
+
+* Tasks menu visible
+* `/tasks` opens
+* New Task dialog opens
+* Assign To dropdown opens without crash
+* selecting an assignee does not crash
+* task can be created successfully
+* admin can view all tasks
+* admin can update task status
+
+### HR
+
+* can assign only to manager/staff
+* no crash in dropdown
+* no regression
+
+### Manager
+
+* can open tasks page without user-list permission errors
+* dropdown shows only valid staff in own departments
+* no crash on select
+
+### Director
+
+* dropdown works without crash
+* permissions match backend exactly
+
+### Staff
+
+* can open tasks page
+* cannot create tasks
+* no hidden assignee-fetch crash
+
+---
+
+## Output required
+
+After fixing, provide:
+
+1. files changed
+2. exact root cause of the dropdown crash
+3. what was changed in frontend
+4. what was changed in backend
+5. final task assignment permission matrix by role
+6. confirmation that selecting an assignee no longer crashes the task module

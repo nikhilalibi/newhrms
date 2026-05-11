@@ -1,0 +1,78 @@
+Configure the HRMS App email system using Gmail SMTP, but do NOT hardcode the password anywhere.
+
+IMPORTANT:
+- Do NOT print the password in logs, code, terminal, or responses.
+- Do NOT store the password in source files.
+- Use Replit Secrets / secure secret input only.
+- If EMAIL_PASS is missing, prompt me to enter it securely through the Secrets system.
+
+Application Name:
+HRMS App
+
+Use these email settings:
+
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=alibiworkmanagement@gmail.com
+EMAIL_FROM="HRMS App <alibiworkmanagement@gmail.com>"
+
+Tasks:
+
+1. Check whether these environment variables exist:
+   - EMAIL_HOST
+   - EMAIL_PORT
+   - EMAIL_USER
+   - EMAIL_FROM
+   - EMAIL_PASS
+
+2. If EMAIL_PASS is missing:
+   - Ask me to enter it securely using the Replit Secrets system
+   - Do NOT ask me to paste it into chat output
+   - Wait until the secret is stored
+
+3. Configure the Nodemailer transporter using:
+   - host: process.env.EMAIL_HOST
+   - port: Number(process.env.EMAIL_PORT)
+   - secure: false
+   - auth.user: process.env.EMAIL_USER
+   - auth.pass: process.env.EMAIL_PASS
+
+4. Verify that:
+   - no hardcoded SMTP password exists
+   - no hardcoded fallback password exists
+   - no credentials are exposed to frontend code
+   - no credentials are printed in logs
+
+5. After EMAIL_PASS is securely stored:
+   - run transporter.verify()
+   - report only success/failure
+   - if success, send one test email to:
+     nikhilalibi@gmail.com
+
+Subject:
+HRMS App SMTP Test
+
+Body:
+This is a secure SMTP test from HRMS App.
+
+6. Then test the main email flows safely:
+   - task assigned email
+   - task reminder email
+   - leave status email
+   - announcement email
+   - HR to Nikhil message email
+
+7. If any flow fails:
+   - report the exact safe reason
+   - fix only the email-related issue safely
+
+Final output required:
+1. Whether EMAIL_PASS was requested securely
+2. SMTP verify result
+3. Test email result
+4. Which email features were tested
+5. Whether HR → Nikhil message email works
+6. Final status:
+   - MAIL WORKING
+   - MAIL WORKING AFTER FIX
+   - MAIL STILL NOT WORKING

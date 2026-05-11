@@ -1,0 +1,156 @@
+Add task reminder and escalation workflow to the HRMS task system.
+
+IMPORTANT:
+- Do NOT break existing task logic.
+- Do NOT remove current notifications.
+- Do NOT refactor unrelated code.
+- Only extend the current task and notification system safely.
+
+FEATURES TO ADD:
+
+==================================================
+PART 1 — REMINDER BEFORE DEADLINE
+==================================================
+
+When a task is approaching its deadline, send a reminder
+2 days before the deadline.
+
+Conditions:
+- task status is not "completed"
+- deadline exists
+- current time is within 2 days before deadline
+- reminder has not already been sent
+
+Actions:
+1. Create in-portal notification for the assigned user
+2. Send reminder email to the assigned user
+3. Mark reminder as sent so it is not duplicated
+
+Notification message example:
+"Reminder: Your task '[Task Title]' is due in 2 days."
+
+Email subject example:
+"Task Reminder: '[Task Title]' due soon"
+
+Email body should include:
+- task title
+- due date
+- assigned user name
+- task status
+- optional link to portal
+
+==================================================
+PART 2 — ESCALATION AFTER DEADLINE
+==================================================
+
+If the deadline has passed and the task is still not completed:
+
+Conditions:
+- task status is not "completed"
+- deadline < current time
+- escalation has not already been sent
+
+Actions:
+1. Find the assigned user's department
+2. Find that department's manager
+3. Create an in-portal notification for the department manager
+4. Optionally send escalation email to the department manager
+5. Mark escalation as sent so it is not duplicated
+
+Escalation message example:
+"Task Escalated: '[Task Title]' is overdue and still pending."
+
+==================================================
+PART 3 — DATABASE CHANGES
+==================================================
+
+Safely extend the tasks table with fields like:
+
+- reminder_sent: boolean default false
+- reminder_sent_at: timestamp nullable
+- escalation_sent: boolean default false
+- escalation_sent_at: timestamp nullable
+
+If needed, also support:
+- reminder_email_sent: boolean default false
+- escalation_email_sent: boolean default false
+
+Run migration safely without breaking existing data.
+
+==================================================
+PART 4 — BACKGROUND SCHEDULER
+==================================================
+
+Use node-cron to run a background job every 10 minutes.
+
+The scheduler should:
+
+1. Check for upcoming tasks due within 2 days
+2. Send reminder notification + email once
+3. Check overdue tasks
+4. Send escalation notification once
+5. Prevent duplicates
+
+==================================================
+PART 5 — PORTAL NOTIFICATION SYSTEM
+==================================================
+
+Integrate with existing portal notification system.
+
+Requirements:
+- reminder should appear in Notification Bell
+- escalation should appear in Notification Bell
+- emit real-time notification using socket.io if already used in project
+- do not break current task assignment notifications
+
+==================================================
+PART 6 — EMAIL INTEGRATION
+==================================================
+
+Use the existing email sending system already present in the project.
+
+Do NOT create a totally separate email system if one already exists.
+
+If mail config already uses env variables, keep using them:
+- EMAIL_HOST
+- EMAIL_PORT
+- EMAIL_USER
+- EMAIL_PASS
+
+Send professional HTML email templates for:
+1. Task reminder
+2. Task escalation
+
+==================================================
+PART 7 — ROLE LOGIC
+==================================================
+
+Reminder recipient:
+- assigned user
+
+Escalation recipient after deadline:
+- only the department manager
+
+Do NOT escalate to HR or Director.
+
+==================================================
+PART 8 — SAFETY RULES
+==================================================
+
+- Do NOT send duplicate reminders
+- Do NOT send duplicate escalations
+- Do NOT notify for completed tasks
+- Do NOT break existing task creation/update flows
+- Keep backward compatibility
+
+==================================================
+FINAL GOAL
+==================================================
+
+Implement this workflow:
+
+Task Assigned
+→ 2 days before deadline: send portal reminder + email reminder to assigned user
+→ deadline passed and task still pending: notify department manager
+
+Make it production-safe and compatible with the current HRMS.

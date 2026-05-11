@@ -1,0 +1,333 @@
+Add a complete Holiday Calendar system to the HRMS App project and display it on all dashboards.
+
+IMPORTANT:
+- Do NOT remove existing functionality.
+- Do NOT refactor unrelated modules.
+- Only add holiday-related features safely.
+- Must work for all roles:
+  Admin, HR, Manager, Staff, Director.
+- Keep UI consistent with the current HRMS theme and dashboard design.
+- Keep backward compatibility.
+- Use the attached Holiday Calendar PDF as the source reference for 2026 holidays.
+- If PDF parsing is available, import directly from the attached PDF.
+- If direct PDF parsing is unreliable, use a structured fallback import based on the parsed holiday list from the attached PDF.
+
+==================================================
+STEP 1 — CREATE HOLIDAY DATABASE TABLE
+==================================================
+
+Create a new table:
+
+holidays
+
+Columns:
+
+id SERIAL PRIMARY KEY
+holiday_date DATE NOT NULL
+holiday_name TEXT NOT NULL
+holiday_day TEXT
+source TEXT DEFAULT 'manual'
+created_at TIMESTAMP DEFAULT NOW()
+updated_at TIMESTAMP DEFAULT NOW()
+
+Add index:
+
+idx_holiday_date
+
+Also prevent duplicate holiday_date + holiday_name combinations if possible.
+
+If needed for reminder tracking, create either:
+1. reminder_sent BOOLEAN DEFAULT FALSE
+2. reminder_sent_at TIMESTAMP NULL
+
+OR create a separate holiday_notification_logs table for deduplication.
+
+==================================================
+STEP 2 — USE THE ATTACHED PDF AS HOLIDAY SOURCE
+==================================================
+
+Read the attached Holiday Calendar PDF and use it as the source of truth for importing the 2026 office holidays.
+
+Expected 2026 holidays from the attached PDF include:
+
+2026-01-01 — New Year
+2026-01-02 — Mannamjayahti
+2026-01-03 — Holiday
+2026-01-26 — Republic Day
+2026-03-20 — Eid al-Fitr
+2026-04-03 — Good Friday
+2026-04-14 — Ambedkar Jayanthi
+2026-04-15 — Vishu
+2026-05-01 — Labour Day
+2026-05-27 — Bakrid
+2026-06-25 — Muharram
+2026-08-12 — Karkidakavav
+2026-08-15 — Independence Day
+2026-08-25 — Onam
+2026-08-26 — Thiruvonam
+2026-09-04 — Sreekrishna Jayanthi
+2026-09-21 — Sreenarayana Samadhi
+2026-10-02 — Gandhi Jayanthi
+2026-10-20 — Mahanavami
+2026-10-21 — Vijayadashami
+2026-12-25 — Christmas
+
+If holidays already exist, avoid duplicates.
+
+Store source as:
+source = 'pdf-import'
+
+==================================================
+STEP 3 — CREATE API ROUTES
+==================================================
+
+Create these routes:
+
+GET /api/holidays
+- Return all holidays sorted by holiday_date ascending
+
+GET /api/holidays/upcoming
+- Return next 5 upcoming holidays from current date
+
+POST /api/holidays
+- Admin and HR only
+- Add a holiday manually
+
+PUT /api/holidays/:id
+- Admin and HR only
+- Edit holiday
+
+DELETE /api/holidays/:id
+- Admin and HR only
+- Delete holiday
+
+POST /api/holidays/import
+- Admin and HR only
+- Import holiday list from uploaded file (Excel, CSV, or attached PDF / parsed PDF text)
+
+Make sure validation and error handling are correct and all responses return valid JSON.
+
+==================================================
+STEP 4 — ADD DASHBOARD HOLIDAY WIDGET
+==================================================
+
+Add a new dashboard widget:
+
+Title:
+Upcoming Holidays
+
+Visible to:
+Admin
+HR
+Manager
+Staff
+Director
+
+Display:
+Next 5 upcoming holidays
+
+Example format:
+
+📅 Upcoming Holidays
+• Apr 15 — Vishu
+• May 01 — Labour Day
+• May 27 — Bakrid
+• Jun 25 — Muharram
+• Aug 15 — Independence Day
+
+Requirements:
+- Show clean card UI
+- Add a “View All” button linking to /holidays
+- Show empty state if no holidays found
+- Place it nicely alongside the existing dashboard cards/widgets
+
+==================================================
+STEP 5 — CREATE FULL HOLIDAY CALENDAR PAGE
+==================================================
+
+Create page:
+
+/holidays
+
+Show:
+- Full yearly holiday list
+- Month-wise grouped layout
+- Search/filter support if easy to add safely
+- Nice clean responsive UI
+
+Features:
+- All roles can view
+- Admin and HR can add/edit/delete holidays from this page
+- Staff/Manager/Director have read-only access
+
+==================================================
+STEP 6 — ROLE PERMISSIONS
+==================================================
+
+Permissions:
+
+Admin:
+- view holidays
+- add holiday
+- edit holiday
+- delete holiday
+- import holidays
+
+HR:
+- view holidays
+- add holiday
+- edit holiday
+- delete holiday
+- import holidays
+
+Manager:
+- view only
+
+Staff:
+- view only
+
+Director:
+- view only
+
+Ensure both frontend and backend permission checks exist.
+
+==================================================
+STEP 7 — HOLIDAY REMINDER EMAIL
+==================================================
+
+Add optional holiday reminder email.
+
+Trigger:
+- 1 day before a holiday
+
+Recipients:
+- all active users
+
+Requirements:
+- Use existing email system
+- Do not crash if SMTP fails
+- Prevent duplicate sends
+- Use reminder tracking or a holiday reminder log table
+- Log safely without exposing secrets
+
+Example subject:
+📅 Holiday Reminder — [Holiday Name] Tomorrow
+
+Example body:
+Dear [User Name],
+This is a reminder that tomorrow is [Holiday Name] ([Date]).
+Please plan accordingly.
+
+==================================================
+STEP 8 — HOLIDAY NOTIFICATION POPUP
+==================================================
+
+Add a holiday notification popup in the portal.
+
+Requirements:
+- Show popup or modal/banner notification to all users
+- Trigger on login or dashboard load when:
+  - today is a holiday
+  OR
+  - tomorrow is a holiday
+- Keep it non-intrusive and clean
+- Allow user to dismiss it
+- Avoid showing repeatedly in the same session if already dismissed
+- Integrate with the existing notification style/theme
+
+Examples:
+- “Today is Vishu. Happy Holiday!”
+- “Reminder: Tomorrow is Labour Day.”
+
+==================================================
+STEP 9 — IMPORT HOLIDAYS FROM EXCEL / PDF
+==================================================
+
+Add holiday import support for Admin and HR.
+
+Supported formats:
+- Excel (.xlsx)
+- CSV
+- Attached PDF holiday calendar
+- Parsed holiday text from PDF if direct PDF parsing is unreliable
+
+Requirements:
+- Parse uploaded file and extract holiday date + holiday name
+- Validate rows before insert
+- Skip duplicates
+- Return import summary:
+  - total rows found
+  - imported count
+  - skipped duplicates
+  - failed rows
+- Do not break existing upload logic
+
+If direct PDF parsing is difficult, implement:
+- CSV/XLSX import fully
+- optional manual paste/import textarea for structured holiday text
+- one-click seed/import using the attached holiday PDF content
+
+==================================================
+STEP 10 — OPTIONAL SMART HRMS INTEGRATION
+==================================================
+
+If safe and simple, also add:
+
+1. Leave vs holiday warning
+- When creating leave, if selected date is already a holiday, show warning
+
+2. Dashboard holiday badge
+- Show “Holiday Today” badge when applicable
+
+3. Optional announcement integration
+- System announcement for major holidays if easy to support safely
+
+Only add these if they do not risk breaking current leave/task flows.
+
+==================================================
+STEP 11 — FINAL TESTING
+==================================================
+
+Verify all of the following:
+
+1. Holiday table created successfully
+2. 2026 holidays imported from the attached PDF or parsed PDF data
+3. No duplicate holiday rows
+4. GET /api/holidays works
+5. GET /api/holidays/upcoming works
+6. Dashboard widget visible for all roles
+7. /holidays page loads correctly
+8. Admin and HR can add/edit/delete holidays
+9. Other roles can only view
+10. Holiday popup appears correctly
+11. Holiday email reminder triggers correctly
+12. Import from Excel/CSV works
+13. PDF/structured import path works
+14. No UI crashes
+15. No permission bypass
+16. No broken JSON responses
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+Provide a structured report with:
+
+1. Table created
+2. Holidays imported from attached PDF
+3. API routes added
+4. Dashboard widget added
+5. Full calendar page added
+6. Role visibility confirmed
+7. Holiday reminder email working or pending
+8. Holiday popup working
+9. Import from Excel/CSV/PDF support added
+10. Bugs found
+11. Bugs fixed
+12. Final status:
+
+HOLIDAY SYSTEM READY
+
+or
+
+HOLIDAY SYSTEM READY AFTER MINOR FIXES

@@ -1,0 +1,25 @@
+kind = "api"
+previewPath = "/hrms-internal-noop"
+title = "API Server"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 9009
+name = "API Server"
+paths = []
+
+[services.development]
+run = "node -e \"require('http').createServer((_,r)=>r.end('ok')).listen(9009,()=>console.log('[api-stub] up'))\""
+
+[services.production]
+
+[services.production.build]
+args = ["echo", "no-op"]
+
+[services.production.run]
+args = ["node", "-e", "require('http').createServer((_,r)=>r.end('ok')).listen(9009)"]
+
+[services.production.run.env]
+PORT = "9009"
+NODE_ENV = "production"

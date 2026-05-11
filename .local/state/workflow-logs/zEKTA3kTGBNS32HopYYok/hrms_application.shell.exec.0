@@ -1,0 +1,83 @@
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "auto-install-peers". This will stop working in the next major version of npm.[39m
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "strict-peer-dependencies". This will stop working in the next major version of npm.[39m
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[notifications] Scheduler starting — interval: [33m10[39m min
+[notifications] Scheduler registered ✅
+[email] SMTP READY ✅
+5:21:02 AM [express] serving on port 5000
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+5:21:09 AM [express] GET /api/me 401 in 6ms
+5:21:15 AM [express] GET /api/me 401 in 1ms
+[Security] Failed login for "admin@alibi.in" from IP 127.0.0.1. Attempts: 1/5
+5:25:17 AM [express] POST /api/login 401 in 125ms
+[Security] Failed login for "admin@alibi.in" from IP 127.0.0.1. Attempts: 2/5
+5:25:17 AM [express] POST /api/login 401 in 67ms
+[Security] Failed login for "admin@alibi.in" from IP 127.0.0.1. Attempts: 3/5
+5:25:17 AM [express] POST /api/login 401 in 62ms
+[Security] Failed login for "admin@alibi.in" from IP 127.0.0.1. Attempts: 4/5
+5:25:17 AM [express] POST /api/login 401 in 70ms
+[Security] Failed login for "admin@alibi.in" from IP 127.0.0.1. Attempts: 5/5
+[Security] Account locked for "admin@alibi.in" from IP 127.0.0.1
+5:25:17 AM [express] POST /api/login 429 in 73ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "admin@alibi.in"
+5:25:17 AM [express] POST /api/login 429 in 9ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "admin@alibi.in"
+5:25:17 AM [express] POST /api/login 429 in 8ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "admin@alibi.in"
+5:25:17 AM [express] POST /api/login 429 in 10ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "hr@alibi.in"
+5:25:17 AM [express] POST /api/login 429 in 7ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "hr@alibi.in"
+5:25:17 AM [express] POST /api/login 429 in 5ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 0ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 3ms
+5:25:17 AM [express] POST /api/login 429 in 0ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 0ms
+5:25:17 AM [express] POST /api/login 429 in 0ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 2ms
+5:25:17 AM [express] POST /api/login 429 in 2ms
+5:25:17 AM [express] POST /api/login 429 in 3ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 1ms
+5:25:17 AM [express] POST /api/login 429 in 2ms
+5:25:17 AM [express] POST /api/login 429 in 13ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "admin@alibi.in"
+5:27:27 AM [express] POST /api/login 429 in 30ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "hr@alibi.in"
+5:27:27 AM [express] POST /api/login 429 in 5ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "manager@alibi.in"
+5:27:27 AM [express] POST /api/login 429 in 8ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "staff@alibi.in"
+5:27:27 AM [express] POST /api/login 429 in 9ms
+[Security] Blocked login attempt from IP 127.0.0.1 for email "director@alibi.in"
+5:27:27 AM [express] POST /api/login 429 in 4ms
+5:27:27 AM [express] GET /api/users 401 in 2ms [error response omitted — check error handler for details]
+5:27:27 AM [express] GET /api/users 401 in 4ms [error response omitted — check error handler for details]
+5:27:27 AM [express] GET /api/analytics 200 in 10ms
+5:27:27 AM [express] GET /api/users 401 in 4ms [error response omitted — check error handler for details]
+5:27:27 AM [express] GET /api/tasks/999999 200 in 17ms
+5:27:27 AM [express] DELETE /api/leaves/999999 200 in 12ms
+5:27:27 AM [express] POST /api/tasks 401 in 0ms [error response omitted — check error handler for details]
+5:27:27 AM [express] GET /api/me 401 in 1ms

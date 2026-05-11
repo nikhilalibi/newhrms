@@ -1,0 +1,153 @@
+Run a full functional test of the HRMS App before production deployment.
+
+IMPORTANT:
+- Do NOT modify unrelated code.
+- Only test functionality and fix real bugs if found.
+- Ensure stability and production readiness.
+
+==================================================
+TEST 1 — LOGIN SYSTEM
+==================================================
+
+Test login using:
+
+Admin
+HR
+Manager
+Staff
+Director
+
+Verify:
+
+Login works
+Session created
+Logout works
+No JSON errors
+No login crash
+
+==================================================
+TEST 2 — TASK SYSTEM
+==================================================
+
+Create task.
+
+Verify:
+
+Task assigned
+Notification appears
+Email sent
+Task visible in dashboard
+
+Test:
+
+Deadline reminder
+Overdue escalation
+Manager escalation
+
+==================================================
+TEST 3 — LEAVE SYSTEM
+==================================================
+
+Create leave request.
+
+Verify:
+
+Leave submitted
+Manager notified
+Leave approved
+Leave email sent
+Leave visible in dashboard
+
+==================================================
+TEST 4 — MESSAGE SYSTEM
+==================================================
+
+Send message:
+
+HR → Nikhil
+
+Verify:
+
+Portal notification
+Email notification
+Message saved
+
+==================================================
+TEST 5 — ANNOUNCEMENTS
+==================================================
+
+Create announcement.
+
+Verify:
+
+Users receive notification
+Email sent
+Announcement visible
+
+==================================================
+TEST 6 — HOLIDAY SYSTEM
+==================================================
+
+Verify:
+
+Holiday widget visible
+Holiday page loads
+Holiday popup works
+Holiday email reminder works
+
+Check:
+
+No "Invalid Date" issues
+
+==================================================
+TEST 7 — FILE SYSTEM
+==================================================
+
+Upload file.
+
+Verify:
+
+Upload works
+Download works
+Delete works
+
+==================================================
+TEST 8 — ROLE PERMISSIONS
+==================================================
+
+Verify:
+
+Admin full control
+HR leave control
+Manager task control
+Staff limited view
+Director global view
+
+==================================================
+TEST 9 — ERROR SAFETY
+==================================================
+
+Verify:
+
+No server crashes
+No invalid JSON
+No unhandled errors
+No console failures
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+Provide:
+
+1. Bugs found
+2. Bugs fixed
+3. Failed tests
+4. Passed tests
+5. Final verdict:
+
+READY FOR PRODUCTION
+
+or
+
+READY AFTER MINOR FIXES

@@ -1,0 +1,130 @@
+I have uploaded a ZIP file containing a full-stack HRMS web application.
+
+Your task is to extract, configure, and run the project automatically.
+
+IMPORTANT RULES:
+- Do NOT change business logic.
+- Do NOT remove any features.
+- Do NOT refactor the project.
+- Only fix runtime and environment issues.
+- Keep all UI, API routes, and database logic intact.
+
+==================================================
+STEP 1 — EXTRACT PROJECT
+==================================================
+
+1. Locate the uploaded ZIP file.
+2. Extract it into the workspace.
+3. Move all files to the root directory if inside a folder.
+4. Delete the ZIP file after extraction.
+
+==================================================
+STEP 2 — DETECT PROJECT TYPE
+==================================================
+
+1. Find package.json.
+2. Detect if project uses:
+   - pnpm
+   - npm
+   - yarn
+
+3. If pnpm-lock.yaml exists:
+   install pnpm globally:
+
+   npm install -g pnpm
+
+==================================================
+STEP 3 — INSTALL DEPENDENCIES
+==================================================
+
+Run:
+
+pnpm install
+
+OR:
+
+npm install
+
+(depending on project type)
+
+Fix any missing dependencies automatically.
+
+==================================================
+STEP 4 — FIX SERVER HOST & PORT
+==================================================
+
+Ensure the server runs on:
+
+HOST = 0.0.0.0
+PORT = 5000
+
+NOT localhost.
+
+If needed, modify start command to:
+
+pnpm dev --host 0.0.0.0 --port 5000
+
+==================================================
+STEP 5 — CREATE / FIX .replit FILE
+==================================================
+
+Ensure .replit contains:
+
+run = "pnpm dev"
+
+[nix]
+channel = "stable-23_05"
+
+[env]
+PORT = "5000"
+HOST = "0.0.0.0"
+
+==================================================
+STEP 6 — HANDLE DATABASE ENV
+==================================================
+
+If DATABASE_URL is required:
+
+Create placeholder environment variable.
+
+Do NOT remove database logic.
+
+Just allow project to start.
+
+==================================================
+STEP 7 — FIX BUILD ISSUES
+==================================================
+
+If frontend uses Vite:
+
+Ensure it runs with:
+
+--host 0.0.0.0
+
+If TypeScript errors occur:
+
+Fix only runtime blocking errors.
+
+Do NOT change functionality.
+
+==================================================
+STEP 8 — START PROJECT
+==================================================
+
+Start using:
+
+pnpm dev
+
+Then verify:
+
+- Server starts
+- No crash errors
+- Replit preview loads
+- Frontend loads successfully
+
+==================================================
+FINAL GOAL
+==================================================
+
+Fully running HRMS web application inside Replit preview,
+without removing any existing functionality.

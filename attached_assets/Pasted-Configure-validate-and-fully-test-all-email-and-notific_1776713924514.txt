@@ -1,0 +1,339 @@
+Configure, validate, and fully test all email and notification features in the HRMS project.
+
+Application Name:
+HRMS App
+
+IMPORTANT RULES:
+- Do NOT remove any working functionality.
+- Do NOT refactor unrelated code.
+- Only make safe fixes needed for email configuration, validation, and testing.
+- Use environment variables only for credentials.
+- Do NOT print secrets or passwords in logs.
+- Ensure compatibility for Ubuntu/Proxmox deployment.
+
+==================================================
+PHASE 1 — CONFIGURE SMTP FOR HRMS APP
+==================================================
+
+Use environment variables only:
+
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=alibiworkmanagement@gmail.com
+EMAIL_PASS=(read from environment secret only)
+EMAIL_FROM="HRMS App <alibiworkmanagement@gmail.com>"
+
+Tasks:
+
+1. Verify SMTP transporter configuration.
+2. Ensure secure=false for port 587.
+3. Use TLS correctly.
+4. Ensure transporter uses:
+   host: process.env.EMAIL_HOST
+   port: Number(process.env.EMAIL_PORT)
+   auth.user: process.env.EMAIL_USER
+   auth.pass: process.env.EMAIL_PASS
+
+5. Add safe transporter.verify() test.
+6. Do not crash if SMTP fails.
+7. Do not print credentials.
+
+==================================================
+PHASE 2 — SMTP CONNECTION TEST
+==================================================
+
+Send one direct test email.
+
+Recipient:
+nikhilalibi@gmail.com
+
+Subject:
+HRMS App SMTP Test
+
+Body:
+This is a test email from HRMS App.
+
+Report:
+
+- SMTP verify success/failure
+- Email send success/failure
+- Safe error message if failed
+
+If failed:
+Report root cause.
+
+==================================================
+PHASE 3 — DISCOVER ALL EMAIL FEATURES
+==================================================
+
+Search the entire project for email usage.
+
+Identify all existing email types:
+
+- Task assigned email
+- Task reminder email
+- Task overdue escalation email
+- HR escalation email
+- Leave submitted email
+- Leave approval email
+- Leave rejection email
+- Leave forwarded email
+- Announcement email
+- Birthday email
+- Message/chat email
+- Password reset email (if exists)
+
+For each:
+
+Report:
+
+- Feature name
+- Exists or missing
+- File location
+
+==================================================
+PHASE 4 — TASK EMAIL TESTING
+==================================================
+
+Test all task-related emails.
+
+Scenario 1 — Task Assignment
+
+Create:
+
+Task assigned to Nikhil.
+
+Expected:
+
+Email sent to:
+nikhilalibi@gmail.com
+
+Scenario 2 — Reminder
+
+Create:
+
+Task due within 2 days.
+
+Expected:
+
+Reminder email sent.
+
+Scenario 3 — Escalation
+
+Create:
+
+Overdue task.
+
+Expected:
+
+Manager email triggered.
+
+Verify:
+
+- No duplicate emails
+- Correct recipient
+- Correct subject
+- Correct content
+
+==================================================
+PHASE 5 — LEAVE EMAIL TESTING
+==================================================
+
+Test leave workflows.
+
+Scenario:
+
+1. Nikhil submits leave.
+2. Manager approves or rejects.
+
+Expected:
+
+Manager receives leave request email.
+Nikhil receives leave status email.
+
+Test:
+
+- Submit leave
+- Approve leave
+- Reject leave
+- Forward to HR
+
+Verify:
+
+Correct recipients.
+
+==================================================
+PHASE 6 — ANNOUNCEMENT EMAIL TESTING
+==================================================
+
+If announcement emails exist:
+
+Create announcement.
+
+Expected:
+
+Users receive email.
+
+Verify:
+
+- Scope correct
+- Template correct
+
+If not implemented:
+
+Report:
+
+Announcement email not implemented.
+
+==================================================
+PHASE 7 — BIRTHDAY EMAIL TESTING
+==================================================
+
+Check birthday scheduler.
+
+Test:
+
+Trigger birthday simulation.
+
+Expected:
+
+Birthday email sent.
+
+Verify:
+
+- Only one email per day
+- No duplicates after restart
+
+==================================================
+PHASE 8 — HR TO NIKHIL MESSAGE EMAIL TEST
+==================================================
+
+This is the key test.
+
+Scenario:
+
+HR sends message to Nikhil.
+
+Expected:
+
+Portal notification appears.
+Email notification sent to:
+nikhilalibi@gmail.com
+
+Check:
+
+- messaging route
+- socket notification
+- email trigger
+
+If message email is NOT implemented:
+
+Add:
+
+New message email notification.
+
+Rules:
+
+Send email when new message received.
+
+Subject:
+
+New Message in HRMS App
+
+Body:
+
+You have received a new message from [Sender Name] in HRMS App.
+Please log in to view and reply.
+
+Prevent duplicates.
+
+==================================================
+PHASE 9 — TEMPLATE VALIDATION
+==================================================
+
+Review all email templates.
+
+Verify:
+
+- Branding uses "HRMS App"
+- No broken variables
+- No undefined values
+- No internal errors shown
+- HTML renders correctly
+
+Fix template issues safely.
+
+==================================================
+PHASE 10 — ERROR HANDLING TEST
+==================================================
+
+Simulate SMTP failure.
+
+Verify:
+
+- App continues working
+- No crashes
+- Logs contain safe errors
+- API responses remain valid JSON
+
+==================================================
+PHASE 11 — SECURITY VALIDATION
+==================================================
+
+Check for:
+
+- Hardcoded EMAIL_PASS
+- Hardcoded SMTP credentials
+- Secrets in frontend code
+- Secrets in logs
+- Email injection vulnerabilities
+- Invalid recipient handling
+
+Fix safely.
+
+==================================================
+PHASE 12 — UBUNTU / PROXMOX READINESS
+==================================================
+
+Ensure email works under:
+
+Ubuntu server
+systemd restart
+Proxmox environment
+
+Verify:
+
+- No Replit-only dependencies
+- SMTP reconnects after restart
+- Email system stable
+
+==================================================
+FINAL OUTPUT REQUIRED
+==================================================
+
+Provide full report:
+
+1. SMTP verification result
+2. Test email result
+3. Task email result
+4. Leave email result
+5. Announcement email result
+6. Birthday email result
+7. HR → Nikhil message email result
+8. Bugs found
+9. Bugs fixed
+10. Security issues found
+11. Security fixes applied
+12. Email system readiness status
+
+Final status:
+
+MAIL READY FOR HOSTING
+
+OR
+
+MAIL READY AFTER MINOR FIXES
+
+OR
+
+MAIL NOT READY

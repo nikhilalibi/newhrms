@@ -1,0 +1,116 @@
+Open the HRMS project and add full **task assignment power to Admin** without breaking any existing functionality.
+
+### Goal
+
+Make **Admin** able to:
+
+* open the **Tasks** page
+* see the **Tasks** menu in the sidebar
+* create and assign tasks
+* assign tasks to any active user except themselves
+* view all tasks
+* update any task status
+* delete any task if needed, or at minimum keep creator-delete logic untouched unless it blocks admin workflow
+
+### Important
+
+Do **not** break any current role logic for HR, Manager, Director, or Staff.
+Keep all current task notifications, logs, reminders, escalations, attachments, and status updates working.
+
+### Required changes
+
+#### 1) Enable admin access to the Tasks route
+
+In `client/src/App.tsx`:
+
+* find the `/tasks` protected route
+* currently admin is excluded
+* update it so allowed roles include:
+  `["admin", "hr", "director", "staff", "manager"]`
+
+#### 2) Show Tasks in sidebar for admin
+
+In `client/src/components/app-sidebar.tsx`:
+
+* find the Tasks sidebar item
+* currently admin is excluded
+* update its `roles` list so it includes:
+  `["admin","hr","director","staff","manager"]`
+
+#### 3) Make admin fully usable in task creation UI
+
+In `client/src/pages/tasks.tsx`:
+
+* keep `canCreate` including admin
+* keep or improve `assignableUsers` so:
+
+  * if role is `admin`, admin can assign tasks to **any active user except themselves**
+  * if role is `director`, keep current allowed behavior unless it needs correction
+  * if role is `hr`, keep current restriction to manager and staff only
+  * if role is `manager`, keep current restriction to staff in manager’s assigned departments only
+* change any UI wording that says only “staff member” to more general wording like:
+
+  * “Select employee”
+  * “Assign To”
+  * “Select active user”
+    because admin may assign to multiple roles
+
+#### 4) Keep backend permission logic correct
+
+In `server/routes.ts`:
+
+* preserve current allowed roles for task creation:
+  `admin`, `hr`, `director`, `manager`
+* ensure admin can assign to any active user except themselves if that validation is not already enforced
+* do not weaken manager department restrictions
+* do not weaken HR restrictions unless explicitly intended
+* keep logs and notifications working exactly as before
+
+#### 5) Optional but recommended cleanup
+
+* verify admin can also see task actions properly in the task table
+* verify admin can update task status from the dropdown
+* if delete is limited only to creator, keep it unless admin workflow requires broader control
+* do not introduce duplicate logic or dead code
+
+### Testing required
+
+After changes, test all of the following:
+
+1. Admin login:
+
+* Tasks menu is visible
+* `/tasks` opens successfully
+* admin can create a task
+* admin can assign task to staff
+* admin can assign task to manager
+* admin can assign task to director or HR if intended by current business rules
+* task appears in task list
+* assignee receives notification
+
+2. HR login:
+
+* still can assign only to manager and staff
+* no regression
+
+3. Manager login:
+
+* still can assign only to staff in their own assigned department(s)
+* no regression
+
+4. Staff login:
+
+* cannot create tasks
+* can still view their own tasks and update their status
+
+5. Director login:
+
+* existing behavior remains intact
+
+### Output
+
+Make the code changes directly and show a summary of:
+
+* files changed
+* exact role/permission changes made
+* any business-rule assumptions applied

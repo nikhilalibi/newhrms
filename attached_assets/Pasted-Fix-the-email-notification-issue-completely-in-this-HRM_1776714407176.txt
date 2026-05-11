@@ -1,0 +1,166 @@
+Fix the email notification issue completely in this HRMS project and prove why email is not working.
+
+IMPORTANT:
+- Do NOT remove any working functionality.
+- Do NOT refactor unrelated code.
+- Only make safe fixes needed to solve the email notification issue.
+- Do NOT print secrets in logs or responses.
+- Read EMAIL_HOST, EMAIL_PORT, EMAIL_USER, EMAIL_PASS, and EMAIL_FROM only from environment variables.
+
+Application name:
+HRMS App
+
+Current expected mail config:
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=alibiworkmanagement@gmail.com
+EMAIL_PASS=(read from secret only)
+EMAIL_FROM="HRMS App <alibiworkmanagement@gmail.com>"
+
+==================================================
+PHASE 1 — ROOT CAUSE CHECK
+==================================================
+
+1. Inspect the existing email system and confirm whether the issue is:
+   - wrong SMTP host/port
+   - wrong secure/TLS settings
+   - invalid Gmail App Password
+   - missing environment variable
+   - mail code bug
+   - template bug
+   - route wiring bug
+
+2. Run transporter.verify() and capture the exact safe error.
+3. Clearly state the root cause in plain words.
+
+==================================================
+PHASE 2 — CONFIG VALIDATION
+==================================================
+
+Validate that the transporter uses:
+
+- host: process.env.EMAIL_HOST
+- port: Number(process.env.EMAIL_PORT)
+- secure: false for port 587
+- auth.user: process.env.EMAIL_USER
+- auth.pass: process.env.EMAIL_PASS
+
+Also verify:
+
+- EMAIL_FROM uses "HRMS App <alibiworkmanagement@gmail.com>"
+- no hardcoded SMTP username/password fallback exists
+- no secrets are logged
+
+Fix anything incorrect.
+
+==================================================
+PHASE 3 — GMAIL AUTH TROUBLESHOOTING
+==================================================
+
+If Gmail returns 535 / BadCredentials:
+
+1. Report clearly that Gmail rejected the App Password.
+2. Do NOT keep retrying endlessly.
+3. Explain that the app password must be regenerated in Google Account.
+4. Confirm the code itself is ready once the correct password is added.
+
+==================================================
+PHASE 4 — AFTER SECRET UPDATE, RE-TEST SMTP
+==================================================
+
+After the current EMAIL_PASS secret is updated, do all of this:
+
+1. Re-run transporter.verify()
+2. Send one direct test email to:
+   nikhilalibi@gmail.com
+
+Subject:
+HRMS App SMTP Test
+
+Body:
+This is a test email from HRMS App.
+
+Report:
+- whether SMTP verify passed
+- whether test email send passed
+- exact safe error if failed
+
+==================================================
+PHASE 5 — TEST ALL EMAIL FEATURES
+==================================================
+
+Once SMTP works, test every email-related feature already implemented in the project.
+
+Test all of these and report results:
+
+1. Task assigned email
+2. Task reminder email
+3. Task 2-day deadline warning email
+4. Task overdue escalation email to manager
+5. HR escalation email
+6. Leave submitted email to approver
+7. Leave approved email to staff
+8. Leave rejected email to staff
+9. Leave forwarded to HR email
+10. Announcement email
+11. Birthday email
+12. Message received email
+
+For each one, report:
+- trigger used
+- recipient
+- subject
+- delivered or failed
+- failure reason if failed
+
+==================================================
+PHASE 6 — HR TO NIKHIL MESSAGE EMAIL TEST
+==================================================
+
+Specifically test this scenario:
+
+Sender role: HR
+Recipient: Nikhil
+Recipient email: nikhilalibi@gmail.com
+
+Steps:
+1. Send a direct message from HR to Nikhil
+2. Verify portal/socket notification appears for Nikhil
+3. Verify message-received email is sent to Nikhil
+4. Confirm no duplicate email is sent
+
+If this flow fails, fix the route/email trigger safely and retest.
+
+==================================================
+PHASE 7 — ERROR HANDLING
+==================================================
+
+Verify:
+- mail failure never crashes the app
+- API still returns valid JSON
+- safe logs only
+- invalid recipient emails are handled safely
+- no email header injection risk
+
+Fix safely where needed.
+
+==================================================
+PHASE 8 — FINAL OUTPUT
+==================================================
+
+Provide a final report with:
+
+1. Root cause of the email issue
+2. SMTP verification result
+3. Test email result
+4. Results of all 12 email features
+5. HR → Nikhil message email result
+6. Bugs found
+7. Bugs fixed
+8. Security issues found
+9. Security fixes applied
+10. Final status:
+
+- MAIL WORKING
+- MAIL WORKING AFTER SECRET UPDATE
+- MAIL STILL NOT WORKING
