@@ -18,10 +18,10 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "HRMS Application"
+args = "Start application"
 
 [[workflows.workflow]]
-name = "HRMS Application"
+name = "Start application"
 author = "agent"
 
 [[workflows.workflow.tasks]]
@@ -33,7 +33,7 @@ waitForPort = 5000
 outputType = "webview"
 
 [agent]
-stack = "PNPM_WORKSPACE"
+stack = "BEST_EFFORT_FALLBACK"
 expertMode = true
 
 [postMerge]
@@ -46,10 +46,6 @@ channel = "stable-25_05"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 8080
-externalPort = 8080
 
 [[ports]]
 localPort = 8081
