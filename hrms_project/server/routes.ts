@@ -434,17 +434,17 @@ export async function registerRoutes(
     try {
       const { role, id: userId } = req.user!;
 
-      // Staff cannot create tasks, so they have no assignable users
-      if (role === 'staff') {
-        return res.json([]);
-      }
-
       const allUsers = await storage.getUsers();
       const active = allUsers.filter(u => u.status === 'active');
 
       let assignable: typeof active;
 
-      if (role === 'admin' || role === 'director') {
+      if (role === 'staff') {
+        // Staff can assign only to same-department staff (not themselves)
+        const me = await storage.getUser(userId);
+        const myDept = me?.department ?? 'General';
+        assignable = active.filter(u => u.role === 'staff' && u.department === myDept && u.id !== userId);
+      } else if (role === 'admin' || role === 'director') {
         // Can assign to any active user except themselves
         assignable = active.filter(u => u.id !== userId);
       } else if (role === 'hr') {
@@ -469,7 +469,7 @@ export async function registerRoutes(
   });
 
   // GET /api/dashboard/task-summary — task health counts for the dashboard widgets.
-  // Role-filtered: admin/hr/director see all tasks; manager sees dept tasks; staff sees own.
+  // Role-filtered to match GET /api/tasks visibility.
   app.get('/api/dashboard/task-summary', requireAuth, async (req, res) => {
     try {
       const { role, id: userId } = req.user!;
@@ -478,29 +478,28 @@ export async function registerRoutes(
       let scopeClause: string;
       let scopeParams: any[];
 
-      if (role === 'admin' || role === 'hr') {
-        // All tasks
-        scopeClause = '1=1';
-        scopeParams = [];
-      } else if (role === 'director') {
-        // All tasks (directors have broad oversight)
+      if (role === 'director') {
+        // Director sees all tasks
         scopeClause = '1=1';
         scopeParams = [];
       } else if (role === 'manager') {
-        // Tasks created by this manager OR assigned to users in their departments
+        // Tasks created by this manager OR assigned to/from them OR in their departments
         const me = await storage.getUser(userId);
         const myDepts = getUserDepts(me);
         if (myDepts.length === 0) {
-          // No departments assigned — only show tasks created by them
-          scopeClause = 't.assigned_by = $1';
+          scopeClause = '(t.assigned_by = $1 OR t.assigned_to = $1)';
           scopeParams = [userId];
         } else {
-          scopeClause = '(t.assigned_by = $1 OR u.department = ANY($2::text[]))';
+          scopeClause = '(t.assigned_by = $1 OR t.assigned_to = $1 OR u.department = ANY($2::text[]))';
           scopeParams = [userId, myDepts];
         }
+      } else if (role === 'admin' || role === 'hr') {
+        // Admin/HR: only tasks they created or are assigned to
+        scopeClause = '(t.assigned_by = $1 OR t.assigned_to = $1)';
+        scopeParams = [userId];
       } else {
-        // staff — only tasks assigned to them
-        scopeClause = 't.assigned_to = $1';
+        // staff — tasks assigned to or created by them
+        scopeClause = '(t.assigned_to = $1 OR t.assigned_by = $1)';
         scopeParams = [userId];
       }
 
@@ -546,23 +545,32 @@ export async function registerRoutes(
     try {
       const userId = req.user!.id;
       const role = req.user!.role;
-      if (['manager', 'director'].includes(role)) {
+
+      // Director: sees all tasks
+      if (role === 'director') {
+        return res.json(await storage.getTasks());
+      }
+
+      // Manager: tasks they created, tasks assigned to them, and tasks in their departments
+      if (role === 'manager') {
         const allTasks = await storage.getTasks();
         const me = await storage.getUser(userId);
         const myDepts = getUserDepts(me);
         const filtered = allTasks.filter(t =>
           t.assignedBy === userId ||
+          t.assignedTo === userId ||
           myDepts.includes((t as any).assignee?.department ?? '')
         );
         return res.json(filtered);
       }
+
+      // Admin/HR: only tasks assigned to or created by them
       if (role === 'admin' || role === 'hr') {
-        const allTasks = await storage.getTasks();
-        return res.json(allTasks);
+        return res.json(await storage.getTasks(userId));
       }
-      // Staff: only their own tasks
-      const tasks = await storage.getTasks(userId);
-      res.json(tasks);
+
+      // Staff: tasks assigned to or created by them
+      res.json(await storage.getTasks(userId));
     } catch (err) {
       console.error("[GET /api/tasks] Error:", err);
       res.status(500).json({ message: "Failed to fetch tasks" });
@@ -570,10 +578,7 @@ export async function registerRoutes(
   });
 
   app.post(api.tasks.create.path, requireAuth, async (req, res) => {
-    const allowedRoles = ['admin', 'hr', 'director', 'manager'];
-    if (!allowedRoles.includes(req.user!.role)) {
-      return res.status(403).json({ message: "Only admin, HR, directors and managers can create tasks" });
-    }
+    // All authenticated users can create tasks; specific role restrictions enforced below
     try {
       console.log("[POST /api/tasks] body:", JSON.stringify(req.body));
       // Always inject assignedBy from the authenticated session before schema parsing
@@ -582,6 +587,22 @@ export async function registerRoutes(
         assignedBy: req.user!.id,
       });
       console.log("[POST /api/tasks] parsed input:", JSON.stringify(input));
+
+      // ── Staff: can only assign to same-department staff ───────────────────
+      if (req.user!.role === 'staff') {
+        const assignee = await storage.getUser(input.assignedTo);
+        const me = await storage.getUser(req.user!.id);
+        if (!assignee || assignee.role !== 'staff') {
+          return res.status(403).json({ message: "Staff can only assign tasks to other staff members" });
+        }
+        if (assignee.id === req.user!.id) {
+          return res.status(403).json({ message: "Cannot assign a task to yourself" });
+        }
+        const myDept = me?.department ?? 'General';
+        if (assignee.department !== myDept) {
+          return res.status(403).json({ message: "Staff can only assign tasks to staff in their own department" });
+        }
+      }
 
       // ── Manager can only assign to staff in their own department ──────────
       if (req.user!.role === 'manager') {
@@ -637,18 +658,31 @@ export async function registerRoutes(
       const role   = req.user!.role;
       const userId = req.user!.id;
 
-      // Access rules for task updates:
-      //   admin/hr      → may update any task
-      //   task creator  → may update their own task
-      //   assigned user → may update status only (the task belongs to them)
-      //   manager/director → may update tasks in their departments
       const isAdminOrHR   = role === 'admin' || role === 'hr';
       const isCreator     = existing.assignedBy === userId;
       const isAssignee    = existing.assignedTo === userId;
-      const input         = api.tasks.update.input.parse(req.body);
+      const isDirector    = role === 'director';
+      let isManagerAccess = false;
+      if (role === 'manager') {
+        const assignee = await storage.getUser(existing.assignedTo);
+        const me = await storage.getUser(userId);
+        const myDepts = getUserDepts(me);
+        isManagerAccess = myDepts.includes(assignee?.department ?? '');
+      }
+      const input = api.tasks.update.input.parse(req.body);
 
-      if (!isAdminOrHR && !isCreator && !isAssignee) {
+      if (!isAdminOrHR && !isCreator && !isAssignee && !isDirector && !isManagerAccess) {
         return res.status(403).json({ message: "You do not have permission to update this task" });
+      }
+
+      // Assignee who is not creator/manager/director/admin can only update status
+      if (isAssignee && !isCreator && !isAdminOrHR && !isDirector && !isManagerAccess) {
+        const allowedFields = new Set(['status', 'completionFile']);
+        const bodyKeys = Object.keys(req.body);
+        const forbidden = bodyKeys.filter(k => !allowedFields.has(k));
+        if (forbidden.length > 0) {
+          return res.status(403).json({ message: "You can only update the task status" });
+        }
       }
 
       const task = await storage.updateTask(Number(req.params.id), input);
@@ -675,19 +709,28 @@ export async function registerRoutes(
     }
   });
 
-  // Delete task — the creator (assignedBy) or admin may delete
+  // Delete task — creator, admin, director, or manager of assignee's department
   app.delete('/api/tasks/:id', requireAuth, async (req, res) => {
     try {
       const task = await storage.getTask(Number(req.params.id));
       if (!task) return res.status(404).json({ message: "Task not found" });
-      const isCreator = task.assignedBy === req.user!.id;
-      const isAdmin   = req.user!.role === 'admin';
-      if (!isCreator && !isAdmin) {
-        return res.status(403).json({ message: "Only the task creator or an admin can delete this task" });
+      const role       = req.user!.role;
+      const userId     = req.user!.id;
+      const isCreator  = task.assignedBy === userId;
+      const isAdmin    = role === 'admin';
+      const isDirector = role === 'director';
+      let isManagerAccess = false;
+      if (role === 'manager') {
+        const assignee = await storage.getUser(task.assignedTo);
+        const me = await storage.getUser(userId);
+        const myDepts = getUserDepts(me);
+        isManagerAccess = myDepts.includes(assignee?.department ?? '');
+      }
+      if (!isCreator && !isAdmin && !isDirector && !isManagerAccess) {
+        return res.status(403).json({ message: "You do not have permission to delete this task" });
       }
       await storage.deleteTask(task.id);
       await storage.createLog({ userId: req.user!.id, action: `Deleted task: ${task.title}` });
-      // Optionally notify assignee
       emitToUser(task.assignedTo, "notification", {
         id: randomUUID(),
         type: "task_deleted",
@@ -700,6 +743,55 @@ export async function registerRoutes(
     } catch (err) {
       console.error("[DELETE /api/tasks/:id] Error:", err);
       res.status(500).json({ message: "Failed to delete task" });
+    }
+  });
+
+  // GET /api/tasks/:id/remarks — fetch all remarks for a task
+  app.get('/api/tasks/:id/remarks', requireAuth, async (req, res) => {
+    try {
+      const taskId = Number(req.params.id);
+      const task = await storage.getTask(taskId);
+      if (!task) return res.status(404).json({ message: "Task not found" });
+      const remarks = await storage.getTaskRemarks(taskId);
+      res.json(remarks);
+    } catch (err) {
+      console.error("[GET /api/tasks/:id/remarks] Error:", err);
+      res.status(500).json({ message: "Failed to fetch remarks" });
+    }
+  });
+
+  // POST /api/tasks/:id/remarks — add a remark to a task
+  app.post('/api/tasks/:id/remarks', requireAuth, async (req, res) => {
+    try {
+      const taskId = Number(req.params.id);
+      const { message } = req.body;
+      if (!message || !String(message).trim()) {
+        return res.status(400).json({ message: "Message is required" });
+      }
+      const task = await storage.getTask(taskId);
+      if (!task) return res.status(404).json({ message: "Task not found" });
+      const remark = await storage.createTaskRemark({
+        taskId,
+        userId: req.user!.id,
+        message: String(message).trim(),
+      });
+      // Notify relevant parties about the new remark
+      const notifyIds = new Set<number>([task.assignedBy, task.assignedTo]);
+      notifyIds.delete(req.user!.id);
+      for (const uid of notifyIds) {
+        emitToUser(uid, "notification", {
+          id: randomUUID(),
+          type: "task_remark",
+          message: `${req.user!.name} added a remark on task "${task.title}"`,
+          timestamp: new Date().toISOString(),
+          link: "/tasks",
+          read: false,
+        });
+      }
+      res.status(201).json(remark);
+    } catch (err) {
+      console.error("[POST /api/tasks/:id/remarks] Error:", err);
+      res.status(500).json({ message: "Failed to add remark" });
     }
   });
 

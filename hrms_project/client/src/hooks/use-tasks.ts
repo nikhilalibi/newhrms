@@ -7,6 +7,16 @@ type TaskWithUsers = Task & { assigner: User; assignee: User };
 
 export type AssignableUser = Pick<User, 'id' | 'name' | 'role' | 'department' | 'status'>;
 
+export interface TaskRemark {
+  id: number;
+  taskId: number;
+  userId: number;
+  message: string;
+  createdAt: string;
+  userName: string;
+  userRole: string;
+}
+
 export function useTaskAssignees(enabled: boolean) {
   return useQuery<AssignableUser[]>({
     queryKey: ['/api/tasks/assignees'],
@@ -14,7 +24,6 @@ export function useTaskAssignees(enabled: boolean) {
       const res = await fetch('/api/tasks/assignees', { credentials: 'include' });
       if (!res.ok) throw new Error('Failed to load assignable users');
       const data = await res.json();
-      // Sanitize: only keep entries with valid id and name
       if (!Array.isArray(data)) return [];
       return data.filter(
         (u: any) =>
@@ -47,8 +56,8 @@ export function useTaskSummary() {
       if (!res.ok) throw new Error('Failed to fetch task summary');
       return res.json();
     },
-    staleTime: 60_000,           // consider fresh for 60 s
-    refetchInterval: 60_000,     // auto-refresh every 60 s
+    staleTime: 60_000,
+    refetchInterval: 60_000,
     refetchIntervalInBackground: false,
   });
 }
@@ -113,7 +122,7 @@ export function useUpdateTask() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.tasks.list.path] });
-      toast({ title: 'Task Updated', description: 'Status changed successfully.' });
+      toast({ title: 'Task Updated', description: 'Task updated successfully.' });
     },
     onError: (err: Error) => {
       toast({ variant: 'destructive', title: 'Update Failed', description: err.message });
@@ -143,6 +152,46 @@ export function useDeleteTask() {
     },
     onError: (err: Error) => {
       toast({ variant: 'destructive', title: 'Delete Failed', description: err.message });
+    },
+  });
+}
+
+export function useTaskRemarks(taskId: number | null) {
+  return useQuery<TaskRemark[]>({
+    queryKey: ['/api/tasks/remarks', taskId],
+    queryFn: async () => {
+      const res = await fetch(`/api/tasks/${taskId}/remarks`, { credentials: 'include' });
+      if (!res.ok) throw new Error('Failed to fetch remarks');
+      return res.json();
+    },
+    enabled: taskId !== null,
+    staleTime: 10_000,
+  });
+}
+
+export function useCreateRemark(taskId: number) {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (message: string) => {
+      const res = await fetch(`/api/tasks/${taskId}/remarks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message }),
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({ message: 'Failed to add remark' }));
+        throw new Error(body.message || 'Failed to add remark');
+      }
+      return res.json() as Promise<TaskRemark>;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/tasks/remarks', taskId] });
+    },
+    onError: (err: Error) => {
+      toast({ variant: 'destructive', title: 'Failed to add remark', description: err.message });
     },
   });
 }

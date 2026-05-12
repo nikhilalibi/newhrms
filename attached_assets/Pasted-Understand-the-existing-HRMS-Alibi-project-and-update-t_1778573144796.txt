@@ -1,0 +1,133 @@
+Understand the existing HRMS-Alibi project and update the Task module.
+
+Required Task Module Updates:
+
+1. Task Visibility Logic
+When a task is assigned to an employee of a department, only these users should see it:
+- Assigned employee
+- Manager of that employee’s department
+- Director
+
+HR/Admin should NOT see all tasks by default.
+HR/Admin should only see tasks assigned to them or created by them.
+
+2. Show “Assigned To” and “Assigned From”
+In the task list/card/table, clearly show:
+- Assigned To: employee name
+- Assigned From: assigner name
+
+This should be visible on the task bar/card itself so users can quickly know who assigned the task and who received it.
+
+3. Full Task Description Display
+Currently long descriptions are cut like:
+“do the task on time and we nwe........”
+
+Fix this:
+- Show full task description when viewing the task.
+- Add “View More” / expandable section / modal popup for long descriptions.
+- Do not hide important text with only dots.
+- Keep UI clean and readable.
+
+4. Add Remark / Discussion Section
+Add a remarks section near the task action area.
+
+Requirement:
+- Assigned employee can add remarks/questions/doubts.
+- Manager/Director/assigner can reply.
+- Remarks should be shown as a small conversation thread under the task.
+- Manager and Director should be able to view the remarks.
+- Store remark message, sender, task ID, and timestamp.
+- Add backend API for adding and fetching remarks.
+- Add database table if required, for example `task_remarks`.
+
+5. Edit Task After Assignment
+After a task is assigned, allow authorized users to update:
+- Assigned To
+- Due date
+- Due time
+
+Permission:
+- Task creator/assigner can update these fields.
+- Manager can update department tasks.
+- Director can update all tasks.
+
+Do not allow normal staff to edit tasks created by others unless permission is clearly allowed.
+
+6. Delete Task Option
+Add task delete option.
+
+Permission:
+- Task creator can delete their own assigned task.
+- Manager can delete department tasks.
+- Director can delete any task.
+- Staff should not delete others’ tasks.
+
+Add confirmation popup before deleting:
+“Are you sure you want to delete this task?”
+
+7. Staff Task Assignment Permission
+Allow Staff to assign tasks to other Staff members within the same department only.
+
+Rules:
+- Staff can assign task only to staff in their own department.
+- Staff cannot assign task to Manager, Director, HR, or Admin.
+- Staff cannot assign task to employees from another department.
+- Manager should be able to see tasks assigned between staff in their department.
+- Director should be able to see all tasks.
+
+8. Backend Changes
+Update mostly:
+- `server/routes.ts`
+- `server/storage.ts`
+- `shared/schema.ts` only if needed for remarks table
+
+Check and update APIs:
+- Create task
+- List tasks
+- Update task
+- Delete task
+- Task remarks add/list APIs
+
+9. Frontend Changes
+Update the task UI page/component.
+
+Required UI changes:
+- Show Assigned To
+- Show Assigned From
+- Show full description using View More/modal/expandable text
+- Add remarks input and reply display
+- Add edit option for Assigned To and Due Date/Time
+- Add delete button with confirmation
+- Staff task assignment form should show only same department staff members
+
+10. Important
+Do not break existing:
+- Task creation
+- Task status update
+- Priority
+- Attachments
+- Notifications
+- Email alerts
+- Existing role system
+- Existing dashboard layout
+
+11. Testing
+Test using these accounts/roles:
+- Staff from Cyber Security
+- Another Staff from same department
+- Staff from another department
+- Department Manager
+- Director
+- HR
+- Admin
+
+Expected result:
+- Staff can assign task only to same department staff.
+- Assigned employee can see the task.
+- That employee’s department manager can see the task.
+- Director can see the task.
+- HR/Admin cannot see the task unless they created it or it is assigned to them.
+- Assigned To and Assigned From are visible.
+- Full description can be read.
+- Remarks/replies work.
+- Task edit and delete permissions work correctly.

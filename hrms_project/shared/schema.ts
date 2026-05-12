@@ -124,7 +124,27 @@ export const tasksRelations = relations(tasks, ({ one, many }) => ({
   assigner: one(users, { fields: [tasks.assignedBy], references: [users.id], relationName: "assignedTasks" }),
   assignee: one(users, { fields: [tasks.assignedTo], references: [users.id], relationName: "receivedTasks" }),
   notifications: many(taskNotifications, { relationName: "taskNotifications" }),
+  remarks: many(taskRemarks, { relationName: "taskRemarks" }),
 }));
+
+// ─── Task Remarks ──────────────────────────────────────────────────────────────
+
+export const taskRemarks = pgTable("task_remarks", {
+  id: serial("id").primaryKey(),
+  taskId: integer("task_id").notNull(),
+  userId: integer("user_id").notNull(),
+  message: text("message").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const taskRemarksRelations = relations(taskRemarks, ({ one }) => ({
+  task: one(tasks, { fields: [taskRemarks.taskId], references: [tasks.id], relationName: "taskRemarks" }),
+  user: one(users, { fields: [taskRemarks.userId], references: [users.id], relationName: "remarkUser" }),
+}));
+
+export type TaskRemark = typeof taskRemarks.$inferSelect;
+export type InsertTaskRemark = typeof taskRemarks.$inferInsert;
+export const insertTaskRemarkSchema = createInsertSchema(taskRemarks).omit({ id: true, createdAt: true });
 
 export const taskNotificationsRelations = relations(taskNotifications, ({ one }) => ({
   task: one(tasks, { fields: [taskNotifications.taskId], references: [tasks.id], relationName: "taskNotifications" }),

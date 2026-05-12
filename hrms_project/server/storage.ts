@@ -2,7 +2,7 @@ import { db } from "./db";
 import { pool } from "./db";
 import { eq, sql, and, or } from "drizzle-orm";
 import {
-  users, tasks, messages, attendance, leaveRequests, logs, compOffRequests, userFiles,
+  users, tasks, messages, attendance, leaveRequests, logs, compOffRequests, userFiles, taskRemarks,
   type User, type InsertUser,
   type Task, type InsertTask,
   type Message, type InsertMessage,
@@ -13,6 +13,7 @@ import {
   type Announcement, type InsertAnnouncement,
   type AnnouncementComment, type InsertComment,
   type UserFile, type InsertUserFile,
+  type TaskRemark, type InsertTaskRemark,
 } from "@shared/schema";
 
 export interface AnnouncementWithDetails extends Announcement {
@@ -79,6 +80,10 @@ export interface IStorage {
   getUserFile(id: number): Promise<UserFile | undefined>;
   deleteUserFile(id: number): Promise<void>;
   getUserStorageUsed(userId: number): Promise<number>;
+
+  // Task Remarks
+  getTaskRemarks(taskId: number): Promise<(TaskRemark & { userName: string; userRole: string })[]>;
+  createTaskRemark(data: InsertTaskRemark): Promise<TaskRemark>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -432,6 +437,28 @@ export class DatabaseStorage implements IStorage {
       .from(userFiles)
       .where(eq(userFiles.userId, userId));
     return Number(result[0]?.total ?? 0);
+  }
+
+  async getTaskRemarks(taskId: number): Promise<(TaskRemark & { userName: string; userRole: string })[]> {
+    const { rows } = await pool.query(
+      `SELECT tr.id, tr.task_id as "taskId", tr.user_id as "userId", tr.message,
+              tr.created_at as "createdAt", u.name as "userName", u.role as "userRole"
+         FROM task_remarks tr
+         JOIN users u ON u.id = tr.user_id
+        WHERE tr.task_id = $1
+        ORDER BY tr.created_at ASC`,
+      [taskId]
+    );
+    return rows as (TaskRemark & { userName: string; userRole: string })[];
+  }
+
+  async createTaskRemark(data: InsertTaskRemark): Promise<TaskRemark> {
+    const { rows } = await pool.query(
+      `INSERT INTO task_remarks (task_id, user_id, message)
+       VALUES ($1, $2, $3) RETURNING id, task_id as "taskId", user_id as "userId", message, created_at as "createdAt"`,
+      [data.taskId, data.userId, data.message]
+    );
+    return rows[0] as TaskRemark;
   }
 }
 
