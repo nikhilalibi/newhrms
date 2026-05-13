@@ -1,0 +1,217 @@
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "auto-install-peers". This will stop working in the next major version of npm.[39m
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "strict-peer-dependencies". This will stop working in the next major version of npm.[39m
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[notifications] Scheduler starting — interval: [33m10[39m min
+[notifications] Scheduler registered ✅
+6:59:36 AM [express] serving on port 5000
+[email] SMTP ERROR: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:887:19[90m)[39m
+    at SMTPConnection.login [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:524:38[90m)[39m
+    at [90m/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-transport/index.js:361:32
+    at SMTPConnection.<anonymous> [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:248:17[90m)[39m
+[90m    at Object.onceWrapper (node:events:622:28)[39m
+[90m    at SMTPConnection.emit (node:events:508:28)[39m
+    at SMTPConnection._actionEHLO [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:1479:14[90m)[39m
+    at SMTPConnection._processResponse [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:1072:20[90m)[39m
+    at SMTPConnection._onData [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:847:14[90m)[39m
+    at SMTPConnection._onSocketData [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:217:44[90m)[39m {
+  code: [32m'EAUTH'[39m,
+  command: [32m'API'[39m
+}
+7:06:24 AM [express] GET /api/messages/unread-counts 304 in 58ms
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+7:06:28 AM [express] GET /api/me 200 in 6ms
+7:06:28 AM [express] GET /api/task-notifications 304 in 10ms
+[socket] User connected: uRMa5XNBxHOVv8rnAAAB
+[socket] User joined room: [33m3[39m
+7:06:31 AM [express] GET /api/messages/unread-counts 304 in 7ms
+7:06:31 AM [express] GET /api/tasks 304 in 11ms
+7:06:31 AM [express] GET /api/tasks/assignees 304 in 11ms
+7:06:41 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:08:42 AM [express] GET /api/messages/unread-counts 304 in 44ms
+7:26:28 AM [express] GET /api/me 200 in 5ms
+7:26:28 AM [express] GET /api/task-notifications 200 in 6ms
+[socket] User connected: 1BbFd6c4m6RHmzweAAAD
+[socket] User joined room: [33m3[39m
+7:26:30 AM [express] GET /api/messages/unread-counts 200 in 7ms
+7:26:30 AM [express] GET /api/holidays/upcoming 200 in 8ms
+7:26:30 AM [express] GET /api/users 403 in 9ms [error response omitted — check error handler for details]
+7:26:30 AM [express] GET /api/tasks 200 in 13ms
+7:26:30 AM [express] GET /api/dashboard/task-summary 200 in 10ms
+7:26:37 AM [express] GET /api/messages/unread-counts 304 in 7ms
+7:26:39 AM [express] GET /api/me 304 in 5ms
+7:26:39 AM [express] GET /api/task-notifications 304 in 9ms
+[socket] User connected: amzV-uM39EWRQLX1AAAF
+[socket] User joined room: [33m3[39m
+7:26:42 AM [express] GET /api/messages/unread-counts 304 in 7ms
+7:26:42 AM [express] GET /api/tasks 304 in 11ms
+7:26:42 AM [express] GET /api/tasks/assignees 304 in 9ms
+7:26:52 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:27:02 AM [express] GET /api/messages/unread-counts 304 in 15ms
+7:27:12 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:27:23 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:27:33 AM [express] GET /api/messages/unread-counts 304 in 45ms
+7:27:43 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:27:53 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:28:03 AM [express] GET /api/messages/unread-counts 304 in 20ms
+[socket] User connected: uKSIGBl6o3SO3P78AAAH
+[socket] User joined room: [33m3[39m
+7:54:34 AM [express] GET /api/messages/unread-counts 304 in 230ms
+7:54:44 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:54:54 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:55:04 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:55:15 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:55:25 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:55:35 AM [express] GET /api/messages/unread-counts 304 in 47ms
+7:55:45 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:55:55 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:56:05 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:56:15 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:56:25 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:56:35 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:56:45 AM [express] GET /api/messages/unread-counts 304 in 46ms
+7:56:55 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:57:06 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:57:16 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:57:26 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:57:36 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:57:46 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:57:56 AM [express] GET /api/messages/unread-counts 304 in 47ms
+7:58:06 AM [express] GET /api/messages/unread-counts 304 in 20ms
+7:58:16 AM [express] GET /api/messages/unread-counts 304 in 17ms
+7:58:26 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:58:37 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:58:47 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:58:57 AM [express] GET /api/messages/unread-counts 304 in 16ms
+7:59:07 AM [express] GET /api/messages/unread-counts 304 in 41ms
+7:59:17 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:59:27 AM [express] GET /api/messages/unread-counts 304 in 18ms
+7:59:37 AM [express] GET /api/messages/unread-counts 304 in 7ms
+7:59:47 AM [express] GET /api/messages/unread-counts 304 in 15ms
+7:59:57 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:00:07 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:00:18 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:00:28 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:00:38 AM [express] GET /api/messages/unread-counts 304 in 22ms
+8:00:49 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:00:59 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:01:09 AM [express] GET /api/messages/unread-counts 304 in 15ms
+8:01:19 AM [express] GET /api/messages/unread-counts 304 in 47ms
+8:01:29 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:01:39 AM [express] GET /api/messages/unread-counts 304 in 19ms
+8:01:49 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:01:59 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:02:09 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:02:19 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:02:30 AM [express] GET /api/messages/unread-counts 304 in 47ms
+8:02:40 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:02:50 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:03:00 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:03:10 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:03:14 AM [express] GET /api/performance 200 in 43ms
+8:03:18 AM [express] GET /api/users 403 in 7ms [error response omitted — check error handler for details]
+8:03:18 AM [express] GET /api/dashboard/task-summary 304 in 9ms
+8:03:19 AM [express] GET /api/holidays/upcoming 304 in 7ms
+8:03:20 AM [express] GET /api/messages/unread-counts 304 in 6ms
+8:03:30 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:03:40 AM [express] GET /api/messages/unread-counts 304 in 22ms
+8:03:50 AM [express] GET /api/messages/unread-counts 304 in 7ms
+8:04:00 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:04:10 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:04:19 AM [express] GET /api/dashboard/task-summary 304 in 29ms
+8:04:21 AM [express] GET /api/messages/unread-counts 304 in 7ms
+8:04:31 AM [express] GET /api/messages/unread-counts 304 in 23ms
+8:04:41 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:04:51 AM [express] GET /api/messages/unread-counts 304 in 17ms
+8:05:01 AM [express] GET /api/messages/unread-counts 304 in 19ms
+8:05:11 AM [express] GET /api/messages/unread-counts 304 in 16ms
+8:05:19 AM [express] GET /api/dashboard/task-summary 304 in 43ms
+8:05:21 AM [express] GET /api/messages/unread-counts 304 in 6ms
+8:05:31 AM [express] GET /api/messages/unread-counts 304 in 15ms
+8:05:37 AM [express] GET /api/dashboard/task-summary 304 in 8ms
+8:05:37 AM [express] GET /api/messages/unread-counts 304 in 7ms
+8:05:47 AM [express] GET /api/messages/unread-counts 304 in 20ms
+8:05:57 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:06:07 AM [express] GET /api/messages/unread-counts 304 in 18ms
+8:06:11 AM [express] GET /api/messages/unread-counts 304 in 6ms
+8:06:15 AM [express] POST /api/logout 200 in 10ms
+8:06:15 AM [express] GET /api/me 401 in 1ms
+8:06:20 AM [express] GET /api/me 401 in 0ms
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m8:08:46 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/context/notification-context.tsx, /src/components/layout.tsx, /src/pages/logs.tsx, /src/pages/attendance.tsx, /src/pages/login.tsx, /src/pages/holidays.tsx, /src/pages/leaves.tsx, /src/pages/profile.tsx, /src/pages/announcements.tsx, /src/pages/analytics.tsx, /src/pages/dashboard.tsx, /src/pages/messages.tsx, /src/pages/performance.tsx, /src/pages/users.tsx, /src/pages/tasks.tsx, /src/components/app-sidebar.tsx[22m
+[2m8:08:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [33mhmr invalidate [39m[2m/src/context/notification-context.tsx[22m Could not Fast Refresh ("useNotifications" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m8:08:47 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/pages/notifications.tsx, /src/components/app-sidebar.tsx, /src/components/notification-bell.tsx[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m8:12:24 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/pages/dashboard.tsx, /src/pages/tasks.tsx[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m8:14:46 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/tasks.tsx, /src/index.css[22m

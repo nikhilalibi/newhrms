@@ -1,0 +1,277 @@
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "auto-install-peers". This will stop working in the next major version of npm.[39m
+[1mnpm[22m [33mwarn[39m [94mUnknown project config "strict-peer-dependencies". This will stop working in the next major version of npm.[39m
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[notifications] Scheduler starting — interval: [33m10[39m min
+[notifications] Scheduler registered ✅
+5:06:18 AM [express] serving on port 5000
+[seed] Seeded database with 1 default user(s).
+[email] SMTP ERROR: Error: Missing credentials for "PLAIN"
+    at SMTPConnection._formatError [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:887:19[90m)[39m
+    at SMTPConnection.login [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:524:38[90m)[39m
+    at [90m/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-transport/index.js:361:32
+    at SMTPConnection.<anonymous> [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:248:17[90m)[39m
+[90m    at Object.onceWrapper (node:events:622:28)[39m
+[90m    at SMTPConnection.emit (node:events:508:28)[39m
+    at SMTPConnection._actionEHLO [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:1479:14[90m)[39m
+    at SMTPConnection._processResponse [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:1072:20[90m)[39m
+    at SMTPConnection._onData [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:847:14[90m)[39m
+    at SMTPConnection._onSocketData [90m(/home/runner/workspace/hrms_project/[39mnode_modules/[4mnodemailer[24m/lib/smtp-connection/index.js:217:44[90m)[39m
+[90m    at TLSSocket.emit (node:events:508:28)[39m
+[90m    at addChunk (node:internal/streams/readable:559:12)[39m
+[90m    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)[39m
+[90m    at Readable.push (node:internal/streams/readable:390:5)[39m
+[90m    at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23)[39m {
+  code: [32m'EAUTH'[39m,
+  command: [32m'API'[39m
+}
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+5:06:23 AM [express] GET /api/me 401 in 2ms
+5:06:50 AM [express] GET /api/me 401 in 0ms
+[Security] Failed login for "manju@alibiglobal.in" from IP 127.0.0.1. Attempts: 1/5
+5:07:40 AM [express] POST /api/login 401 in 122ms
+5:07:55 AM [express] POST /api/login 200 in 240ms
+5:07:55 AM [express] GET /api/dashboard/task-summary 200 in 11ms
+5:07:55 AM [express] GET /api/users 200 in 23ms
+5:07:55 AM [express] GET /api/messages/unread-counts 200 in 28ms
+5:07:55 AM [express] GET /api/holidays/upcoming 200 in 25ms
+5:07:55 AM [express] GET /api/tasks 200 in 30ms
+5:07:55 AM [express] GET /api/task-notifications 200 in 8ms
+[socket] User connected: YBtORbBHyVUSiID5AAAB
+[socket] User joined room: [33m1[39m
+5:08:06 AM [express] GET /api/messages/unread-counts 304 in 23ms
+5:08:16 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:08:26 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:08:36 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:08:45 AM [express] GET /api/tasks/assignees 200 in 40ms
+5:08:46 AM [express] GET /api/messages/unread-counts 304 in 8ms
+5:08:46 AM [express] GET /api/holidays 200 in 7ms
+5:08:47 AM [express] GET /api/files/storage 200 in 10ms
+5:08:47 AM [express] GET /api/files 200 in 24ms
+5:08:47 AM [express] GET /api/announcements 200 in 26ms
+5:08:56 AM [express] GET /api/messages/unread-counts 304 in 6ms
+5:09:06 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:09:16 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:09:26 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:09:36 AM [express] GET /api/messages/unread-counts 304 in 15ms
+5:09:46 AM [express] GET /api/messages/unread-counts 304 in 48ms
+5:09:50 AM [express] POST /api/users 201 in 56ms
+5:09:50 AM [express] GET /api/users 200 in 6ms
+5:09:57 AM [express] GET /api/messages/unread-counts 304 in 8ms
+5:10:07 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:10:17 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:10:27 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:10:37 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:10:47 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:10:57 AM [express] GET /api/messages/unread-counts 304 in 55ms
+5:11:07 AM [express] GET /api/messages/unread-counts 304 in 15ms
+5:11:17 AM [express] GET /api/messages/unread-counts 304 in 26ms
+5:11:18 AM [express] POST /api/users 201 in 64ms
+5:11:18 AM [express] GET /api/users 200 in 9ms
+5:11:27 AM [express] GET /api/messages/unread-counts 304 in 6ms
+5:11:38 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:11:48 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:11:58 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:12:08 AM [express] GET /api/messages/unread-counts 304 in 47ms
+5:12:18 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:12:28 AM [express] GET /api/messages/unread-counts 304 in 15ms
+5:12:38 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:12:48 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:12:58 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:19:22 AM [express] GET /api/messages/unread-counts 304 in 51ms
+5:19:32 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:19:42 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:19:52 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:20:02 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:20:12 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:20:52 AM [express] GET /api/messages/unread-counts 304 in 53ms
+5:21:02 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:21:12 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:21:23 AM [express] GET /api/messages/unread-counts 304 in 22ms
+5:21:23 AM [express] POST /api/users 201 in 47ms
+5:21:23 AM [express] GET /api/users 200 in 6ms
+5:21:33 AM [express] GET /api/messages/unread-counts 304 in 6ms
+5:21:43 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:21:53 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:22:03 AM [express] GET /api/messages/unread-counts 304 in 48ms
+5:22:13 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:22:23 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:22:33 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:22:43 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:22:53 AM [express] POST /api/logout 200 in 12ms
+5:22:53 AM [express] GET /api/me 401 in 1ms
+5:22:55 AM [express] POST /api/login 200 in 53ms
+[socket] User joined room: [33m4[39m
+5:22:55 AM [express] GET /api/messages/unread-counts 304 in 7ms
+5:22:55 AM [express] GET /api/tasks 304 in 10ms
+5:22:55 AM [express] GET /api/users 403 in 6ms [error response omitted — check error handler for details]
+5:22:55 AM [express] GET /api/dashboard/task-summary 304 in 6ms
+5:22:55 AM [express] GET /api/task-notifications 304 in 8ms
+5:22:55 AM [express] GET /api/holidays/upcoming 304 in 18ms
+5:22:57 AM [express] GET /api/tasks/assignees 200 in 6ms
+5:22:59 AM [express] GET /api/users 403 in 6ms [error response omitted — check error handler for details]
+5:22:59 AM [express] GET /api/messages 200 in 10ms
+5:22:59 AM [express] GET /api/attendance 200 in 9ms
+5:23:00 AM [express] GET /api/leave-balance 200 in 7ms
+5:23:00 AM [express] GET /api/leave-requests 200 in 10ms
+5:23:00 AM [express] GET /api/holidays 304 in 5ms
+5:23:00 AM [express] GET /api/announcements 304 in 6ms
+5:23:01 AM [express] GET /api/files/storage 304 in 9ms
+5:23:01 AM [express] GET /api/files 304 in 11ms
+5:23:02 AM [express] GET /api/performance 200 in 9ms
+5:23:03 AM [express] GET /api/users 403 in 7ms [error response omitted — check error handler for details]
+5:23:05 AM [express] GET /api/messages/unread-counts 304 in 39ms
+5:23:06 AM [express] GET /api/users 403 in 5ms [error response omitted — check error handler for details]
+5:23:15 AM [express] GET /api/messages/unread-counts 304 in 7ms
+5:23:25 AM [express] GET /api/messages/unread-counts 304 in 17ms
+[POST /api/tasks] body: {"title":"hbsxhcbjdv","description":"dfbvdfbjcbvcxfdsghngfbd","assignedBy":4,"assignedTo":2,"status":"pending","priority":"high","dueDate":"2026-05-13T09:27:00.000Z"}
+[POST /api/tasks] parsed input: {"title":"hbsxhcbjdv","description":"dfbvdfbjcbvcxfdsghngfbd","assignedBy":4,"assignedTo":2,"status":"pending","priority":"high","dueDate":"2026-05-13T09:27:00.000Z"}
+[socket] Sending notification to userId 2
+[email] EMAIL_PASS not set — skipping email to: nikhilalibi@gmail.com
+5:23:28 AM [express] POST /api/tasks 201 in 38ms
+5:23:28 AM [express] GET /api/tasks 200 in 9ms
+5:23:33 AM [express] POST /api/logout 200 in 11ms
+5:23:34 AM [express] GET /api/me 401 in 1ms
+5:23:38 AM [express] POST /api/login 200 in 56ms
+5:23:38 AM [express] GET /api/users 403 in 8ms [error response omitted — check error handler for details]
+[socket] User joined room: [33m3[39m
+5:23:38 AM [express] GET /api/holidays/upcoming 304 in 8ms
+5:23:38 AM [express] GET /api/messages/unread-counts 304 in 22ms
+5:23:38 AM [express] GET /api/tasks 304 in 25ms
+5:23:38 AM [express] GET /api/dashboard/task-summary 200 in 25ms
+5:23:38 AM [express] GET /api/task-notifications 304 in 19ms
+5:23:40 AM [express] GET /api/tasks/assignees 200 in 7ms
+5:23:44 AM [express] GET /api/users 403 in 8ms [error response omitted — check error handler for details]
+5:23:45 AM [express] GET /api/messages 304 in 7ms
+5:23:45 AM [express] GET /api/users 403 in 5ms [error response omitted — check error handler for details]
+5:23:46 AM [express] GET /api/users 403 in 5ms [error response omitted — check error handler for details]
+5:23:49 AM [express] GET /api/messages/unread-counts 304 in 6ms
+5:23:51 AM [express] GET /api/users 403 in 6ms [error response omitted — check error handler for details]
+5:23:52 AM [express] GET /api/users 403 in 5ms [error response omitted — check error handler for details]
+5:23:53 AM [express] GET /api/users 403 in 6ms [error response omitted — check error handler for details]
+5:23:54 AM [express] GET /api/attendance 304 in 7ms
+5:23:55 AM [express] GET /api/leave-balance 304 in 6ms
+5:23:55 AM [express] GET /api/leave-requests 304 in 8ms
+5:23:55 AM [express] GET /api/leaves/department 200 in 8ms
+5:23:56 AM [express] GET /api/holidays 304 in 6ms
+5:23:59 AM [express] GET /api/messages/unread-counts 304 in 5ms
+[socket] Sending notification to userId 2
+[notifications] Sent 1 deadline-approach reminder(s)
+[email] EMAIL_PASS not set — skipping email to: nikhilalibi@gmail.com
+5:26:29 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:26:39 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:26:49 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:26:59 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:27:09 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:27:19 AM [express] GET /api/messages/unread-counts 304 in 47ms
+5:27:29 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:27:40 AM [express] GET /api/messages/unread-counts 304 in 6ms
+5:27:50 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:28:00 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:28:10 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:28:20 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:28:30 AM [express] GET /api/messages/unread-counts 304 in 50ms
+5:28:40 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:28:50 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:29:00 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:29:11 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:29:21 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:29:31 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:29:41 AM [express] GET /api/messages/unread-counts 304 in 55ms
+5:29:51 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:30:01 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:30:11 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:30:21 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:30:31 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:30:41 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:30:52 AM [express] GET /api/messages/unread-counts 304 in 54ms
+5:31:02 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:31:12 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:31:22 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:31:32 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:31:42 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:31:52 AM [express] GET /api/messages/unread-counts 304 in 21ms
+5:32:02 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:32:12 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:32:22 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:32:33 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:32:43 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:32:53 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:33:03 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:33:13 AM [express] GET /api/messages/unread-counts 304 in 48ms
+5:33:23 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:33:33 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:33:43 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:33:53 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:34:03 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:34:14 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:34:24 AM [express] GET /api/messages/unread-counts 304 in 45ms
+5:34:34 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:34:44 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:34:54 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:35:04 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:35:14 AM [express] GET /api/messages/unread-counts 304 in 7ms
+5:35:24 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:35:34 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:35:44 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:35:54 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:36:05 AM [express] GET /api/messages/unread-counts 304 in 219ms
+5:36:15 AM [express] GET /api/messages/unread-counts 304 in 257ms
+5:36:25 AM [express] GET /api/messages/unread-counts 304 in 7ms
+5:36:35 AM [express] GET /api/messages/unread-counts 304 in 57ms
+5:36:45 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:36:56 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:37:06 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:37:16 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:37:26 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:37:36 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:37:46 AM [express] GET /api/messages/unread-counts 304 in 49ms
+5:37:56 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:38:06 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:38:16 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:38:26 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:38:37 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:38:47 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:38:57 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:39:07 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:39:17 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:39:27 AM [express] GET /api/messages/unread-counts 304 in 49ms
+5:39:37 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:39:47 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:39:57 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:40:07 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:40:18 AM [express] GET /api/messages/unread-counts 304 in 15ms
+5:40:28 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:40:38 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:40:48 AM [express] GET /api/messages/unread-counts 304 in 20ms
+5:40:58 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:41:08 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:41:18 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:41:28 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:41:38 AM [express] GET /api/messages/unread-counts 304 in 50ms
+5:41:48 AM [express] GET /api/messages/unread-counts 304 in 19ms
+5:43:27 AM [express] GET /api/messages/unread-counts 304 in 50ms
+5:43:30 AM [express] GET /api/tasks 200 in 13ms
+5:43:30 AM [express] GET /api/tasks/assignees 304 in 11ms
+5:43:47 AM [express] GET /api/messages/unread-counts 304 in 24ms
+5:43:57 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:44:08 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:44:18 AM [express] GET /api/messages/unread-counts 304 in 15ms
+5:44:28 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:44:38 AM [express] GET /api/messages/unread-counts 304 in 46ms
+5:44:48 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:44:58 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:45:08 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:45:18 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:45:28 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:45:38 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:45:49 AM [express] GET /api/messages/unread-counts 304 in 52ms
+5:45:59 AM [express] GET /api/messages/unread-counts 304 in 17ms
+5:46:09 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:46:19 AM [express] GET /api/messages/unread-counts 304 in 5ms
+5:46:29 AM [express] GET /api/messages/unread-counts 304 in 16ms
+5:46:39 AM [express] GET /api/messages/unread-counts 304 in 18ms
+5:46:49 AM [express] GET /api/messages/unread-counts 304 in 20ms
